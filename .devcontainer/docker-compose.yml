@@ -1,0 +1,159 @@
+name: tanizawa-pf1
+
+services:
+  # ============================================
+  # Frontend: Next.js
+  # ============================================
+  frontend:
+    build:
+      context: ..
+      dockerfile: .devcontainer/frontend/Dockerfile
+    image: tanizawa-pf1/frontend:devcontainer
+    container_name: tanizawa-frontend
+    ports:
+      - "3009:3000"  # ホスト:3009 → コンテナ:3000
+    volumes:
+      - ../web:/app
+      - /app/node_modules  # node_modulesはコンテナ内に保持
+      - /app/.next         # .nextもコンテナ内に保持
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_API_URL: http://localhost:9009/api
+      DATABASE_URL: mysql://dbuser:dbpassword@mysql:3306/tanizawa-pf1
+    depends_on:
+      - mysql
+      - backend
+    restart: unless-stopped
+    networks:
+      - tanizawa-pf1-network
+
+  # ============================================
+  # Backend: Laravel API
+  # ============================================
+  backend:
+    build:
+      context: ..
+      dockerfile: .devcontainer/backend/Dockerfile
+    image: tanizawa-pf1/backend:devcontainer
+    container_name: tanizawa-backend
+    ports:
+      - "9009:8000"  # ホスト:9009 → コンテナ:8000 (Laravel artisan serve)
+    volumes:
+      - ../api:/var/www/html
+      - ./backend/php.ini:/usr/local/etc/php/php.ini
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${MYSQL_DATABASE:-tanizawa-pf1}
+      DB_USERNAME: ${MYSQL_USER:-dbuser}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-dbpassword}
+
+      CACHE_DRIVER: file
+      SESSION_DRIVER: file
+      QUEUE_CONNECTION: sync
+
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailhog
+      MAIL_PORT: 1025
+      MAIL_USERNAME: null
+      MAIL_PASSWORD: null
+      MAIL_ENCRYPTION: null
+
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: base64:GENERATE_THIS_ON_FIRST_RUN
+
+      XDEBUG_MODE: debug
+      XDEBUG_CONFIG: "client_host=host.docker.internal"
+      PHP_IDE_CONFIG: "serverName=docker"
+    working_dir: /var/www/html
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    depends_on:
+      - mysql
+    restart: unless-stopped
+    networks:
+      - tanizawa-pf1-network
+
+  # ============================================
+  # Reverse Proxy: Nginx
+  # ============================================
+  nginx:
+    build:
+      context: ..
+      dockerfile: .devcontainer/nginx-proxy/Dockerfile
+    image: tanizawa-pf1/nginx:devcontainer
+    container_name: tanizawa-nginx
+    ports:
+      - "8089:80"     # 統一エントリーポイント
+      - "8443:443"    # HTTPS (将来用)
+    volumes:
+      - ./nginx-proxy/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx-proxy/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx-proxy/logs:/var/log/nginx
+      - ../web/public:/var/www/frontend/public:ro
+      - ../api/public:/var/www/backend/public:ro
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped
+    networks:
+      - tanizawa-pf1-network
+
+  # ============================================
+  # Database: MySQL 8.0
+  # ============================================
+  mysql:
+    platform: linux/x86_64
+    image: mysql:8.0
+    container_name: tanizawa-mysql
+    ports:
+      - "53306:3306"
+    volumes:
+      - tanizawa-pf1_mysql_data:/var/lib/mysql
+      - ./mysql/dev_env.cnf:/etc/mysql/conf.d/dev_env.cnf
+      - ./mysql/init:/docker-entrypoint-initdb.d  # 初期化スクリプト
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tanizawa-pf1}
+      MYSQL_USER: ${MYSQL_USER:-dbuser}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-dbpassword}
+      TZ: Asia/Tokyo
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    restart: unless-stopped
+    networks:
+      - tanizawa-pf1-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-rootpassword}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================
+  # Mail Testing: MailHog
+  # ============================================
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: tanizawa-mailhog
+    platform: linux/amd64
+    ports:
+      - "58025:8025"  # Web UI
+      - "51025:1025"  # SMTP
+    restart: unless-stopped
+    networks:
+      - tanizawa-pf1-network
+
+# ============================================
+# Networks
+# ============================================
+networks:
+  tanizawa-pf1-network:
+    driver: bridge
+    name: tanizawa-pf1-network
+
+# ============================================
+# Volumes
+# ============================================
+volumes:
+  tanizawa-pf1_mysql_data:
+    name: tanizawa-pf1_mysql_data

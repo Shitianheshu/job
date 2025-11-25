@@ -1,0 +1,349 @@
+画面パス	画面名	機能カテゴリ	機能名	機能詳細	APIエンドポイント	HTTPメソッド	データ取得関数	備考	実装状況	実装率
+/	ダッシュボード	統計表示	総工事数表示	総工事数のKPI表示	/constructions	GET	getConstructions()		実装済	100%
+/	ダッシュボード	統計表示	進行中工事数表示	進行中ステータスの工事数表示	/constructions	GET	getConstructions()	ステータスフィルタリング	実装済	100%
+/	ダッシュボード	統計表示	総顧客数表示	総顧客数のKPI表示	/customers	GET	getCustomers()		実装済	100%
+/	ダッシュボード	統計表示	総物件数表示	総物件数のKPI表示	/properties	GET	getProperties()		実装済	100%
+/	ダッシュボード	一覧表示	最近の工事一覧	最新の工事をリスト表示	/constructions	GET	getConstructions()		実装済	100%
+/	ダッシュボード	ナビゲーション	工事詳細リンク	各工事の詳細ページへ遷移	-	-	-		実装済	100%
+/login	ログイン	認証	メールアドレス入力	ユーザーのメールアドレス入力フォーム	-	-	-		実装済	100%
+/login	ログイン	認証	パスワード入力	ユーザーのパスワード入力フォーム	-	-	-		実装済	100%
+/login	ログイン	認証	ログイン実行	認証処理の実行	/auth/login	POST	-	Sanctum認証	実装済	100%
+/login	ログイン	エラー表示	認証エラー表示	認証失敗時のエラーメッセージ表示	-	-	-		実装済	100%
+/constructions	工事一覧	統計表示	総工事数表示	全工事の総数表示	/constructions	GET	getConstructions()		実装済	100%
+/constructions	工事一覧	統計表示	進行中工事数表示	施工中ステータスの工事数	/constructions	GET	getConstructions()		実装済	100%
+/constructions	工事一覧	統計表示	計画中工事数表示	計画中ステータスの工事数	/constructions	GET	getConstructions()		実装済	100%
+/constructions	工事一覧	統計表示	完了工事数表示	完了ステータスの工事数	/constructions	GET	getConstructions()		実装済	100%
+/constructions	工事一覧	一覧表示	工事一覧表示	工事の一覧をテーブル形式で表示	/constructions	GET	getConstructions()		実装済	100%
+/constructions	工事一覧	フィルター	ステータスフィルター	ステータスで工事を絞り込み	/constructions	GET	getConstructions()	クエリパラメータ	実装済	100%
+/constructions	工事一覧	ナビゲーション	新規作成ボタン	工事新規作成画面へ遷移	-	-	-	/constructions/new	実装済	100%
+/constructions	工事一覧	ナビゲーション	詳細リンク	工事詳細画面へ遷移	-	-	-	/constructions/[id]	実装済	100%
+/constructions	工事一覧	ナビゲーション	編集リンク	工事編集画面へ遷移	-	-	-	/constructions/[id]/edit	実装済	100%
+/constructions/new	工事新規作成	データ取得	顧客一覧取得	顧客選択のためのデータ取得	/customers	GET	getCustomers()		実装済	100%
+/constructions/new	工事新規作成	データ取得	物件一覧取得	物件選択のためのデータ取得	/properties	GET	getProperties()		実装済	100%
+/constructions/new	工事新規作成	データ取得	工事種別取得	工事種別選択のためのデータ取得	/construction-types	GET	getConstructionTypes()		実装済	100%
+/constructions/new	工事新規作成	データ取得	社員一覧取得	担当者選択のためのデータ取得	/employees	GET	getEmployees()		実装済	100%
+/constructions/new	工事新規作成	入力フォーム	顧客選択	顧客をドロップダウンから選択	-	-	-	必須	実装済	100%
+/constructions/new	工事新規作成	入力フォーム	物件選択	物件をドロップダウンから選択	-	-	-	任意	実装済	100%
+/constructions/new	工事新規作成	入力フォーム	工事名入力	工事の名称を入力	-	-	-	必須	実装済	100%
+/constructions/new	工事新規作成	入力フォーム	工事種別選択	工事の種別を選択	-	-	-	任意	実装済	100%
+/constructions/new	工事新規作成	入力フォーム	担当者選択	管理者となる社員を選択	-	-	-	任意	実装済	100%
+/constructions/new	工事新規作成	入力フォーム	場所入力	工事の実施場所を入力	-	-	-	任意	実装済	100%
+/constructions/new	工事新規作成	入力フォーム	着工日設定	工事の開始日を選択	-	-	-	任意	実装済	100%
+/constructions/new	工事新規作成	入力フォーム	完工予定日設定	工事の完了予定日を選択	-	-	-	任意	実装済	100%
+/constructions/new	工事新規作成	入力フォーム	予算入力	工事の予算金額を入力	-	-	-	任意	実装済	100%
+/constructions/new	工事新規作成	入力フォーム	実績入力	工事の実績金額を入力	-	-	-	任意	実装済	100%
+/constructions/new	工事新規作成	入力フォーム	進捗率入力	工事の進捗率を入力（0-100）	-	-	-	任意	実装済	100%
+/constructions/new	工事新規作成	入力フォーム	ステータス選択	工事のステータスを選択（計画中/施工中/完了/中止）	-	-	-	必須	実装済	100%
+/constructions/new	工事新規作成	入力フォーム	備考入力	工事に関する備考を入力	-	-	-	任意	実装済	100%
+/constructions/new	工事新規作成	データ送信	工事作成実行	入力データを送信して工事を作成	/constructions	POST	-		実装済	100%
+/constructions/new	工事新規作成	バリデーション	入力チェック	必須項目のバリデーション	-	-	-		実装済	100%
+/constructions/new	工事新規作成	ナビゲーション	キャンセルボタン	工事一覧へ戻る	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	データ取得	工事詳細取得	工事の基本情報を取得	/constructions/{id}	GET	getConstruction()		実装済	100%
+/constructions/[id]	工事詳細	データ取得	マイルストーン取得	工事のマイルストーン一覧を取得	/milestones	GET	getMilestones()	constructionIdでフィルター	実装済	100%
+/constructions/[id]	工事詳細	データ取得	写真取得	工事の写真一覧を取得	/photos	GET	getPhotos()	constructionIdでフィルター	実装済	100%
+/constructions/[id]	工事詳細	データ取得	書類取得	工事の書類一覧を取得	/documents	GET	getDocuments()	constructionIdでフィルター	実装済	100%
+/constructions/[id]	工事詳細	データ取得	報告書取得	工事の報告書一覧を取得	/reports	GET	getReports()	constructionIdでフィルター	実装済	100%
+/constructions/[id]	工事詳細	データ取得	メモ取得	工事のメモ一覧を取得	/memos	GET	getMemos()	constructionIdでフィルター	実装済	100%
+/constructions/[id]	工事詳細	データ取得	写真台帳取得	工事の写真台帳一覧を取得	/photo-albums	GET	getPhotoAlbums()	constructionIdでフィルター	実装済	100%
+/constructions/[id]	工事詳細	タブ切替	タブナビゲーション	11タブ間の切り替え機能	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	基本情報タブ	ステータスKPI表示	工事のステータスをKPIカードで表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	基本情報タブ	予算KPI表示	予算総額をKPIカードで表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	基本情報タブ	実績KPI表示	実績総額をKPIカードで表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	基本情報タブ	残金額KPI表示	残金額をKPIカードで表示	-	-	-	予算-実績	実装済	100%
+/constructions/[id]	工事詳細	基本情報タブ	工事情報表示	工事の詳細情報を表形式で表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	予算タブ	予算表示	予算の詳細表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	予算タブ	実績表示	実績の詳細表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	予算タブ	残金額表示	残金額の詳細表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	予算タブ	消化率グラフ	予算消化率のプログレスバー表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	予算タブ	予算オーバー警告	予算超過時の警告表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	マイルストーンタブ	マイルストーン一覧	マイルストーンの一覧表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	マイルストーンタブ	ステータス表示	各マイルストーンのステータス表示	-	-	-	未着手/進行中/完了/遅延	実装済	100%
+/constructions/[id]	工事詳細	マイルストーンタブ	新規作成ボタン	マイルストーン作成画面へ遷移	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	工程タブ	ガントチャート表示	工程をガントチャート形式で表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	工程タブ	工程ドラッグ操作	ドラッグ&ドロップで工程を変更	/schedules/{id}	PUT	updateSchedule()		実装済	100%
+/constructions/[id]	工事詳細	工程タブ	新規工程作成ボタン	工程作成画面へ遷移	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	メンバータブ	メンバー一覧表示	工事メンバーの一覧表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	メンバータブ	役割表示	各メンバーの役割表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	メンバータブ	メンバー追加ボタン	メンバー追加画面へ遷移	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	写真タブ	写真一覧表示	写真をグリッド形式で表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	写真タブ	フォルダ機能	写真フォルダの作成・選択	-	-	-		一部実装	50%
+/constructions/[id]	工事詳細	写真タブ	写真アップロードボタン	写真アップロード画面へ遷移	-	-	-		一部実装	50%
+/constructions/[id]	工事詳細	写真台帳タブ	写真台帳一覧表示	写真台帳の一覧表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	写真台帳タブ	写真枚数表示	各台帳の写真枚数表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	写真台帳タブ	台帳詳細リンク	写真台帳詳細画面へ遷移	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	写真台帳タブ	新規台帳作成ボタン	写真台帳作成画面へ遷移	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	資料タブ	資料一覧表示	資料をテーブル形式で表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	資料タブ	ファイル情報表示	タイトル、サイズ、バージョン、公開状態表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	資料タブ	フォルダ機能	資料フォルダの作成・選択	-	-	-		一部実装	50%
+/constructions/[id]	工事詳細	資料タブ	資料アップロードボタン	資料アップロード画面へ遷移	-	-	-		一部実装	50%
+/constructions/[id]	工事詳細	報告タブ	報告書一覧表示	報告書の一覧表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	報告タブ	ステータス表示	報告書のステータス表示	-	-	-	下書き/提出済/承認済/却下	実装済	100%
+/constructions/[id]	工事詳細	報告タブ	新規報告作成ボタン	報告書作成画面へ遷移	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	メモタブ	メモ一覧表示	社内メモの一覧表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	メモタブ	重要メモハイライト	重要フラグ付きメモを強調表示	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	メモタブ	新規メモ作成ボタン	メモ作成画面へ遷移	-	-	-		実装済	100%
+/constructions/[id]	工事詳細	帳票出力タブ	工事一覧出力	工事データをExcel/PDF出力	-	-	-		一部実装	30%
+/constructions/[id]	工事詳細	帳票出力タブ	顧客一覧出力	顧客データをExcel/PDF出力	-	-	-		一部実装	30%
+/constructions/[id]	工事詳細	帳票出力タブ	物件一覧出力	物件データをExcel/PDF出力	-	-	-		一部実装	30%
+/constructions/[id]	工事詳細	帳票出力タブ	従業員一覧出力	従業員データをExcel/PDF出力	-	-	-		一部実装	30%
+/constructions/[id]	工事詳細	帳票出力タブ	写真一覧出力	写真データをExcel/PDF出力	-	-	-		一部実装	30%
+/constructions/[id]	工事詳細	帳票出力タブ	資料一覧出力	資料データをExcel/PDF出力	-	-	-		一部実装	30%
+/constructions/[id]	工事詳細	帳票出力タブ	報告一覧出力	報告書データをExcel/PDF出力	-	-	-		一部実装	30%
+/constructions/[id]	工事詳細	帳票出力タブ	工程一覧出力	工程データをExcel/PDF出力	-	-	-		一部実装	30%
+/constructions/[id]	工事詳細	帳票出力タブ	イベント一覧出力	イベントデータをExcel/PDF出力	-	-	-		一部実装	30%
+/constructions/[id]	工事詳細	ナビゲーション	一覧に戻るボタン	工事一覧画面へ戻る	-	-	-		実装済	100%
+/constructions/[id]/edit	工事編集	データ取得	工事詳細取得	編集対象の工事データ取得	/constructions/{id}	GET	getConstruction()		実装済	100%
+/constructions/[id]/edit	工事編集	データ取得	顧客一覧取得	顧客選択のためのデータ取得	/customers	GET	getCustomers()		実装済	100%
+/constructions/[id]/edit	工事編集	データ取得	物件一覧取得	物件選択のためのデータ取得	/properties	GET	getProperties()		実装済	100%
+/constructions/[id]/edit	工事編集	入力フォーム	工事情報編集	全フィールドの編集フォーム	-	-	-	新規作成と同じフィールド	実装済	100%
+/constructions/[id]/edit	工事編集	データ送信	更新実行	編集内容を送信して更新	/constructions/{id}	PUT	-		実装済	100%
+/constructions/[id]/edit	工事編集	データ削除	削除実行	工事データの削除	/constructions/{id}	DELETE	-	確認ダイアログあり	実装済	100%
+/constructions/[id]/edit	工事編集	ナビゲーション	キャンセルボタン	工事詳細へ戻る	-	-	-		実装済	100%
+/constructions/[id]/documents/new	書類アップロード	入力フォーム	ファイル選択	アップロードするファイルを選択	-	-	-	必須	実装済	100%
+/constructions/[id]/documents/new	書類アップロード	入力フォーム	タイトル入力	書類のタイトルを入力	-	-	-	任意	実装済	100%
+/constructions/[id]/documents/new	書類アップロード	入力フォーム	公開設定	書類の公開/非公開を選択	-	-	-	デフォルト非公開	実装済	100%
+/constructions/[id]/documents/new	書類アップロード	データ送信	アップロード実行	ファイルと情報を送信	/documents	POST	-	multipart/form-data	実装済	100%
+/constructions/[id]/documents/new	書類アップロード	ナビゲーション	キャンセルボタン	工事詳細へ戻る	-	-	-		実装済	100%
+/constructions/[id]/members/new	メンバー追加	データ取得	社員一覧取得	社員選択のためのデータ取得	/employees	GET	getEmployees()		実装済	100%
+/constructions/[id]/members/new	メンバー追加	入力フォーム	社員選択	追加する社員を選択	-	-	-	必須	実装済	100%
+/constructions/[id]/members/new	メンバー追加	入力フォーム	役割入力	メンバーの役割を入力	-	-	-	必須	実装済	100%
+/constructions/[id]/members/new	メンバー追加	入力フォーム	参加日設定	参加開始日を選択	-	-	-	必須	実装済	100%
+/constructions/[id]/members/new	メンバー追加	入力フォーム	離脱日設定	離脱日を選択	-	-	-	任意	実装済	100%
+/constructions/[id]/members/new	メンバー追加	データ送信	追加実行	メンバー情報を送信	/construction-members	POST	-		実装済	100%
+/constructions/[id]/members/new	メンバー追加	ナビゲーション	キャンセルボタン	工事詳細へ戻る	-	-	-		実装済	100%
+/constructions/[id]/memos/new	メモ作成	入力フォーム	タイトル入力	メモのタイトルを入力	-	-	-	必須	実装済	100%
+/constructions/[id]/memos/new	メモ作成	入力フォーム	内容入力	メモの内容を入力	-	-	-	必須	実装済	100%
+/constructions/[id]/memos/new	メモ作成	入力フォーム	重要フラグ設定	重要メモとしてマークするチェックボックス	-	-	-	デフォルトfalse	実装済	100%
+/constructions/[id]/memos/new	メモ作成	データ送信	作成実行	メモ情報を送信	/memos	POST	-		実装済	100%
+/constructions/[id]/memos/new	メモ作成	ナビゲーション	キャンセルボタン	工事詳細へ戻る	-	-	-		実装済	100%
+/constructions/[id]/milestones/new	マイルストーン作成	入力フォーム	名前入力	マイルストーンの名前を入力	-	-	-	必須	実装済	100%
+/constructions/[id]/milestones/new	マイルストーン作成	入力フォーム	説明入力	マイルストーンの説明を入力	-	-	-	任意	実装済	100%
+/constructions/[id]/milestones/new	マイルストーン作成	入力フォーム	目標日設定	達成目標日を選択	-	-	-	必須	実装済	100%
+/constructions/[id]/milestones/new	マイルストーン作成	入力フォーム	実績日設定	実際の達成日を選択	-	-	-	任意	実装済	100%
+/constructions/[id]/milestones/new	マイルストーン作成	入力フォーム	ステータス選択	ステータスを選択（未着手/進行中/完了/遅延）	-	-	-	必須	実装済	100%
+/constructions/[id]/milestones/new	マイルストーン作成	入力フォーム	順序設定	表示順序を数値で設定	-	-	-	任意	実装済	100%
+/constructions/[id]/milestones/new	マイルストーン作成	データ送信	作成実行	マイルストーン情報を送信	/milestones	POST	-		実装済	100%
+/constructions/[id]/milestones/new	マイルストーン作成	ナビゲーション	キャンセルボタン	工事詳細へ戻る	-	-	-		実装済	100%
+/constructions/[id]/photo-albums/new	写真台帳作成	入力フォーム	台帳名入力	写真台帳の名前を入力	-	-	-	必須	実装済	100%
+/constructions/[id]/photo-albums/new	写真台帳作成	入力フォーム	説明入力	写真台帳の説明を入力	-	-	-	任意	実装済	100%
+/constructions/[id]/photo-albums/new	写真台帳作成	入力フォーム	写真選択	台帳に含める写真を複数選択	-	-	-	任意	実装済	100%
+/constructions/[id]/photo-albums/new	写真台帳作成	データ送信	作成実行	写真台帳情報を送信	/photo-albums	POST	-		実装済	100%
+/constructions/[id]/photo-albums/new	写真台帳作成	ナビゲーション	キャンセルボタン	工事詳細へ戻る	-	-	-		実装済	100%
+/constructions/[id]/photo-albums/[albumId]	写真台帳詳細	データ取得	写真台帳取得	写真台帳の詳細情報を取得	/photo-albums/{id}	GET	getPhotoAlbum()		実装済	100%
+/constructions/[id]/photo-albums/[albumId]	写真台帳詳細	一覧表示	台帳情報表示	写真台帳の基本情報表示	-	-	-		実装済	100%
+/constructions/[id]/photo-albums/[albumId]	写真台帳詳細	一覧表示	写真一覧表示	台帳に含まれる写真をグリッド表示	-	-	-		実装済	100%
+/constructions/[id]/photo-albums/[albumId]	写真台帳詳細	ナビゲーション	工事詳細に戻るボタン	工事詳細画面へ戻る	-	-	-		実装済	100%
+/constructions/[id]/photos/new	写真アップロード	入力フォーム	ファイル選択	アップロードする写真を選択	-	-	-	必須、画像ファイル	実装済	100%
+/constructions/[id]/photos/new	写真アップロード	入力フォーム	タイトル入力	写真のタイトルを入力	-	-	-	任意	実装済	100%
+/constructions/[id]/photos/new	写真アップロード	入力フォーム	撮影日設定	写真の撮影日を選択	-	-	-	任意	実装済	100%
+/constructions/[id]/photos/new	写真アップロード	データ送信	アップロード実行	写真と情報を送信	/photos	POST	-	multipart/form-data	実装済	100%
+/constructions/[id]/photos/new	写真アップロード	ナビゲーション	キャンセルボタン	工事詳細へ戻る	-	-	-		実装済	100%
+/constructions/[id]/reports/new	報告書作成	入力フォーム	タイトル入力	報告書のタイトルを入力	-	-	-	必須	実装済	100%
+/constructions/[id]/reports/new	報告書作成	入力フォーム	内容入力	報告書の内容を入力	-	-	-	必須	実装済	100%
+/constructions/[id]/reports/new	報告書作成	入力フォーム	報告日設定	報告日を選択	-	-	-	必須	実装済	100%
+/constructions/[id]/reports/new	報告書作成	入力フォーム	ステータス選択	ステータスを選択（下書き/提出済/承認済/却下）	-	-	-	デフォルト下書き	実装済	100%
+/constructions/[id]/reports/new	報告書作成	データ送信	作成実行	報告書情報を送信	/reports	POST	-		実装済	100%
+/constructions/[id]/reports/new	報告書作成	ナビゲーション	キャンセルボタン	工事詳細へ戻る	-	-	-		実装済	100%
+/constructions/[id]/schedules/new	工程作成	データ取得	社員一覧取得	担当者選択のためのデータ取得	/employees	GET	getEmployees()		実装済	100%
+/constructions/[id]/schedules/new	工程作成	入力フォーム	工程名入力	工程の名前を入力	-	-	-	必須	実装済	100%
+/constructions/[id]/schedules/new	工程作成	入力フォーム	開始日設定	工程の開始日を選択	-	-	-	必須	実装済	100%
+/constructions/[id]/schedules/new	工程作成	入力フォーム	終了日設定	工程の終了日を選択	-	-	-	必須	実装済	100%
+/constructions/[id]/schedules/new	工程作成	入力フォーム	担当者選択	工程の担当者を選択	-	-	-	任意	実装済	100%
+/constructions/[id]/schedules/new	工程作成	データ送信	作成実行	工程情報を送信	/schedules	POST	-		実装済	100%
+/constructions/[id]/schedules/new	工程作成	ナビゲーション	キャンセルボタン	工事詳細へ戻る	-	-	-		実装済	100%
+/customers	顧客一覧	統計表示	総顧客数表示	全顧客の総数表示	/customers	GET	getCustomers()		実装済	100%
+/customers	顧客一覧	統計表示	法人顧客数表示	法人タイプの顧客数	/customers	GET	getCustomers()		実装済	100%
+/customers	顧客一覧	統計表示	個人顧客数表示	個人タイプの顧客数	/customers	GET	getCustomers()		実装済	100%
+/customers	顧客一覧	一覧表示	顧客一覧表示	顧客の一覧をテーブル形式で表示	/customers	GET	getCustomers()		実装済	100%
+/customers	顧客一覧	フィルター	顧客タイプフィルター	顧客タイプで絞り込み	/customers	GET	getCustomers()	クエリパラメータ	実装済	100%
+/customers	顧客一覧	ナビゲーション	新規登録ボタン	顧客新規登録画面へ遷移	-	-	-	/customers/new	実装済	100%
+/customers	顧客一覧	ナビゲーション	詳細リンク	顧客詳細画面へ遷移	-	-	-	/customers/[id]	実装済	100%
+/customers	顧客一覧	ナビゲーション	編集リンク	顧客編集画面へ遷移	-	-	-	/customers/[id]/edit	実装済	100%
+/customers/new	顧客新規登録	入力フォーム	名前入力	顧客名を入力	-	-	-	必須	実装済	100%
+/customers/new	顧客新規登録	入力フォーム	カナ入力	顧客名のカナを入力	-	-	-	任意	実装済	100%
+/customers/new	顧客新規登録	入力フォーム	タイプ選択	顧客タイプを選択（法人/個人）	-	-	-	必須	実装済	100%
+/customers/new	顧客新規登録	入力フォーム	メールアドレス入力	メールアドレスを入力	-	-	-	任意	実装済	100%
+/customers/new	顧客新規登録	入力フォーム	電話番号入力	電話番号を入力	-	-	-	任意	実装済	100%
+/customers/new	顧客新規登録	入力フォーム	FAX番号入力	FAX番号を入力	-	-	-	任意	実装済	100%
+/customers/new	顧客新規登録	入力フォーム	住所入力	郵便番号、都道府県、市区町村、番地を入力	-	-	-	任意	実装済	100%
+/customers/new	顧客新規登録	入力フォーム	担当者情報入力	担当者名、役職、メール、電話を入力	-	-	-	任意	実装済	100%
+/customers/new	顧客新規登録	データ送信	登録実行	顧客情報を送信	/customers	POST	-		実装済	100%
+/customers/new	顧客新規登録	ナビゲーション	キャンセルボタン	顧客一覧へ戻る	-	-	-		実装済	100%
+/customers/[id]	顧客詳細	データ取得	顧客詳細取得	顧客の詳細情報を取得	/customers/{id}	GET	getCustomer()		実装済	100%
+/customers/[id]	顧客詳細	情報表示	基本情報表示	顧客の基本情報を表示	-	-	-		実装済	100%
+/customers/[id]	顧客詳細	情報表示	連絡先情報表示	メール、電話、FAX、住所を表示	-	-	-		実装済	100%
+/customers/[id]	顧客詳細	一覧表示	関連工事一覧	この顧客の工事一覧を表示	-	-	-		実装済	100%
+/customers/[id]	顧客詳細	一覧表示	関連物件一覧	この顧客の物件一覧を表示	-	-	-		実装済	100%
+/customers/[id]	顧客詳細	ナビゲーション	編集ボタン	顧客編集画面へ遷移	-	-	-		実装済	100%
+/customers/[id]/edit	顧客編集	データ取得	顧客詳細取得	編集対象の顧客データ取得	/customers/{id}	GET	getCustomer()		実装済	100%
+/customers/[id]/edit	顧客編集	入力フォーム	顧客情報編集	全フィールドの編集フォーム	-	-	-	新規登録と同じフィールド	実装済	100%
+/customers/[id]/edit	顧客編集	データ送信	更新実行	編集内容を送信して更新	/customers/{id}	PUT	-		実装済	100%
+/customers/[id]/edit	顧客編集	データ削除	削除実行	顧客データの削除	/customers/{id}	DELETE	-	確認ダイアログあり	実装済	100%
+/customers/[id]/edit	顧客編集	ナビゲーション	キャンセルボタン	顧客詳細へ戻る	-	-	-		実装済	100%
+/properties	物件一覧	統計表示	総物件数表示	全物件の総数表示	/properties	GET	getProperties()		実装済	100%
+/properties	物件一覧	統計表示	タイプ別物件数表示	物件タイプ別の集計	/properties	GET	getProperties()		実装済	100%
+/properties	物件一覧	一覧表示	物件一覧表示	物件の一覧をテーブル形式で表示	/properties	GET	getProperties()		実装済	100%
+/properties	物件一覧	フィルター	物件タイプフィルター	物件タイプで絞り込み	/properties	GET	getProperties()	クエリパラメータ	実装済	100%
+/properties	物件一覧	ナビゲーション	新規登録ボタン	物件新規登録画面へ遷移	-	-	-	/properties/new	実装済	100%
+/properties	物件一覧	ナビゲーション	詳細リンク	物件詳細画面へ遷移	-	-	-	/properties/[id]	実装済	100%
+/properties	物件一覧	ナビゲーション	編集リンク	物件編集画面へ遷移	-	-	-	/properties/[id]/edit	実装済	100%
+/properties/new	物件新規登録	データ取得	顧客一覧取得	所有者選択のためのデータ取得	/customers	GET	getCustomers()		実装済	100%
+/properties/new	物件新規登録	入力フォーム	物件名入力	物件の名称を入力	-	-	-	必須	実装済	100%
+/properties/new	物件新規登録	入力フォーム	タイプ選択	物件タイプを選択	-	-	-	必須	実装済	100%
+/properties/new	物件新規登録	入力フォーム	顧客選択	所有者となる顧客を選択	-	-	-	任意	実装済	100%
+/properties/new	物件新規登録	入力フォーム	住所入力	郵便番号、都道府県、市区町村、番地を入力	-	-	-	任意	実装済	100%
+/properties/new	物件新規登録	入力フォーム	物件詳細入力	建物情報などの詳細を入力	-	-	-	任意	実装済	100%
+/properties/new	物件新規登録	データ送信	登録実行	物件情報を送信	/properties	POST	-		実装済	100%
+/properties/new	物件新規登録	ナビゲーション	キャンセルボタン	物件一覧へ戻る	-	-	-		実装済	100%
+/properties/[id]	物件詳細	データ取得	物件詳細取得	物件の詳細情報を取得	/properties/{id}	GET	getProperty()		実装済	100%
+/properties/[id]	物件詳細	情報表示	基本情報表示	物件の基本情報を表示	-	-	-		実装済	100%
+/properties/[id]	物件詳細	情報表示	所有者情報表示	所有者の情報を表示	-	-	-		実装済	100%
+/properties/[id]	物件詳細	一覧表示	関連工事一覧	この物件の工事一覧を表示	-	-	-		実装済	100%
+/properties/[id]	物件詳細	ナビゲーション	編集ボタン	物件編集画面へ遷移	-	-	-		実装済	100%
+/properties/[id]/edit	物件編集	データ取得	物件詳細取得	編集対象の物件データ取得	/properties/{id}	GET	getProperty()		実装済	100%
+/properties/[id]/edit	物件編集	データ取得	顧客一覧取得	所有者選択のためのデータ取得	/customers	GET	getCustomers()		実装済	100%
+/properties/[id]/edit	物件編集	入力フォーム	物件情報編集	全フィールドの編集フォーム	-	-	-	新規登録と同じフィールド	実装済	100%
+/properties/[id]/edit	物件編集	データ送信	更新実行	編集内容を送信して更新	/properties/{id}	PUT	-		実装済	100%
+/properties/[id]/edit	物件編集	データ削除	削除実行	物件データの削除	/properties/{id}	DELETE	-	確認ダイアログあり	実装済	100%
+/properties/[id]/edit	物件編集	ナビゲーション	キャンセルボタン	物件詳細へ戻る	-	-	-		実装済	100%
+/reports	報告書一覧	統計表示	総報告書数表示	全報告書の総数表示	/reports	GET	getReports()		実装済	100%
+/reports	報告書一覧	統計表示	ステータス別集計	下書き/提出済/承認済/却下の集計	/reports	GET	getReports()		実装済	100%
+/reports	報告書一覧	一覧表示	報告書一覧表示	報告書の一覧をテーブル形式で表示	/reports	GET	getReports()		実装済	100%
+/reports	報告書一覧	フィルター	ステータスフィルター	ステータスで絞り込み	/reports	GET	getReports()	クエリパラメータ	実装済	100%
+/reports	報告書一覧	ナビゲーション	新規作成ボタン	報告書新規作成画面へ遷移	-	-	-	/reports/new	実装済	100%
+/reports	報告書一覧	ナビゲーション	詳細リンク	報告書詳細画面へ遷移	-	-	-	/reports/[id]	実装済	100%
+/reports/new	報告書新規作成	データ取得	工事一覧取得	工事選択のためのデータ取得	/constructions	GET	getConstructions()		実装済	100%
+/reports/new	報告書新規作成	入力フォーム	工事選択	報告対象の工事を選択	-	-	-	任意	実装済	100%
+/reports/new	報告書新規作成	入力フォーム	タイトル入力	報告書のタイトルを入力	-	-	-	必須	実装済	100%
+/reports/new	報告書新規作成	入力フォーム	内容入力	報告書の内容を入力	-	-	-	必須	実装済	100%
+/reports/new	報告書新規作成	入力フォーム	報告日設定	報告日を選択	-	-	-	必須	実装済	100%
+/reports/new	報告書新規作成	入力フォーム	ステータス選択	ステータスを選択	-	-	-	デフォルト下書き	実装済	100%
+/reports/new	報告書新規作成	データ送信	作成実行	報告書情報を送信	/reports	POST	-		実装済	100%
+/reports/new	報告書新規作成	ナビゲーション	キャンセルボタン	報告書一覧へ戻る	-	-	-		実装済	100%
+/reports/[id]	報告書詳細	データ取得	報告書詳細取得	報告書の詳細情報を取得	/reports/{id}	GET	getReport()		実装済	100%
+/reports/[id]	報告書詳細	情報表示	報告書内容表示	タイトル、内容、報告日、ステータスを表示	-	-	-		実装済	100%
+/reports/[id]	報告書詳細	情報表示	関連工事情報表示	関連工事の情報を表示	-	-	-		実装済	100%
+/reports/[id]	報告書詳細	情報表示	作成者情報表示	作成者の情報を表示	-	-	-		実装済	100%
+/reports/[id]	報告書詳細	ナビゲーション	編集ボタン	報告書編集画面へ遷移	-	-	-	未実装	未実装	0%
+/memos	メモ一覧	統計表示	総メモ数表示	全メモの総数表示	/memos	GET	getMemos()		実装済	100%
+/memos	メモ一覧	統計表示	重要メモ数表示	重要フラグ付きメモの数	/memos	GET	getMemos()		実装済	100%
+/memos	メモ一覧	統計表示	工事別メモ集計	工事ごとのメモ数集計	/memos	GET	getMemos()		実装済	100%
+/memos	メモ一覧	一覧表示	メモ一覧表示	メモの一覧を表示	/memos	GET	getMemos()		実装済	100%
+/memos	メモ一覧	表示制御	重要メモハイライト	重要フラグ付きメモを強調表示	-	-	-		実装済	100%
+/memos	メモ一覧	ナビゲーション	新規作成ボタン	メモ新規作成画面へ遷移	-	-	-	/memos/new	実装済	100%
+/memos/new	メモ新規作成	データ取得	工事一覧取得	工事選択のためのデータ取得	/constructions	GET	getConstructions()		実装済	100%
+/memos/new	メモ新規作成	入力フォーム	工事選択	メモ対象の工事を選択	-	-	-	任意	実装済	100%
+/memos/new	メモ新規作成	入力フォーム	タイトル入力	メモのタイトルを入力	-	-	-	必須	実装済	100%
+/memos/new	メモ新規作成	入力フォーム	内容入力	メモの内容を入力	-	-	-	必須	実装済	100%
+/memos/new	メモ新規作成	入力フォーム	重要フラグ設定	重要メモとしてマーク	-	-	-	デフォルトfalse	実装済	100%
+/memos/new	メモ新規作成	データ送信	作成実行	メモ情報を送信	/memos	POST	-		実装済	100%
+/memos/new	メモ新規作成	ナビゲーション	キャンセルボタン	メモ一覧へ戻る	-	-	-		実装済	100%
+/photos	写真一覧	統計表示	総写真数表示	全写真の総数表示	/photos	GET	getPhotos()		実装済	100%
+/photos	写真一覧	統計表示	工事別写真集計	工事ごとの写真数集計	/photos	GET	getPhotos()		実装済	100%
+/photos	写真一覧	一覧表示	写真一覧表示	写真をグリッド形式で表示	/photos	GET	getPhotos()		実装済	100%
+/photos	写真一覧	ナビゲーション	アップロードボタン	写真アップロード画面へ遷移	-	-	-	/photos/new	実装済	100%
+/photos/new	写真アップロード	データ取得	工事一覧取得	工事選択のためのデータ取得	/constructions	GET	getConstructions()		実装済	100%
+/photos/new	写真アップロード	入力フォーム	工事選択	写真を紐付ける工事を選択	-	-	-	必須	実装済	100%
+/photos/new	写真アップロード	入力フォーム	ファイル選択	アップロードする写真を選択	-	-	-	必須、画像ファイル	実装済	100%
+/photos/new	写真アップロード	入力フォーム	タイトル入力	写真のタイトルを入力	-	-	-	任意	実装済	100%
+/photos/new	写真アップロード	入力フォーム	撮影日設定	写真の撮影日を選択	-	-	-	任意	実装済	100%
+/photos/new	写真アップロード	データ送信	アップロード実行	写真と情報を送信	/photos	POST	-	multipart/form-data	実装済	100%
+/photos/new	写真アップロード	ナビゲーション	キャンセルボタン	写真一覧へ戻る	-	-	-		実装済	100%
+/documents	書類一覧	統計表示	総書類数表示	全書類の総数表示	/documents	GET	getDocuments()		実装済	100%
+/documents	書類一覧	統計表示	公開別集計	公開/非公開の書類数集計	/documents	GET	getDocuments()		実装済	100%
+/documents	書類一覧	一覧表示	書類一覧表示	書類をテーブル形式で表示	/documents	GET	getDocuments()		実装済	100%
+/documents	書類一覧	ナビゲーション	アップロードボタン	書類アップロード画面へ遷移	-	-	-	/documents/new	実装済	100%
+/documents/new	書類アップロード	データ取得	工事一覧取得	工事選択のためのデータ取得	/constructions	GET	getConstructions()		実装済	100%
+/documents/new	書類アップロード	入力フォーム	工事選択	書類を紐付ける工事を選択	-	-	-	必須	実装済	100%
+/documents/new	書類アップロード	入力フォーム	ファイル選択	アップロードするファイルを選択	-	-	-	必須	実装済	100%
+/documents/new	書類アップロード	入力フォーム	タイトル入力	書類のタイトルを入力	-	-	-	任意	実装済	100%
+/documents/new	書類アップロード	入力フォーム	公開設定	書類の公開/非公開を選択	-	-	-	デフォルト非公開	実装済	100%
+/documents/new	書類アップロード	データ送信	アップロード実行	ファイルと情報を送信	/documents	POST	-	multipart/form-data	実装済	100%
+/documents/new	書類アップロード	ナビゲーション	キャンセルボタン	書類一覧へ戻る	-	-	-		実装済	100%
+/employees	社員一覧	統計表示	総社員数表示	全社員の総数表示	/employees	GET	getEmployees()		実装済	100%
+/employees	社員一覧	統計表示	在籍中社員数表示	在籍中ステータスの社員数	/employees	GET	getEmployees()		実装済	100%
+/employees	社員一覧	統計表示	退職者数表示	退職ステータスの社員数	/employees	GET	getEmployees()		実装済	100%
+/employees	社員一覧	統計表示	部署数表示	登録されている部署の数	/employees	GET	getEmployees()		実装済	100%
+/employees	社員一覧	一覧表示	社員一覧表示	社員をテーブル形式で表示	/employees	GET	getEmployees()		実装済	100%
+/employees	社員一覧	ナビゲーション	新規登録ボタン	社員新規登録画面へ遷移	-	-	-	/employees/new	実装済	100%
+/employees	社員一覧	ナビゲーション	詳細リンク	社員詳細画面へ遷移	-	-	-	/employees/[id]（未実装）	未実装	0%
+/employees/new	社員新規登録	入力フォーム	氏名入力	社員の氏名を入力	-	-	-	必須	実装済	100%
+/employees/new	社員新規登録	入力フォーム	社員番号入力	社員番号を入力	-	-	-	任意	実装済	100%
+/employees/new	社員新規登録	入力フォーム	部署選択	所属部署を選択	-	-	-	必須	実装済	100%
+/employees/new	社員新規登録	入力フォーム	役職入力	役職を入力	-	-	-	任意	実装済	100%
+/employees/new	社員新規登録	入力フォーム	メールアドレス入力	メールアドレスを入力	-	-	-	任意	実装済	100%
+/employees/new	社員新規登録	入力フォーム	電話番号入力	電話番号を入力	-	-	-	任意	実装済	100%
+/employees/new	社員新規登録	入力フォーム	入社日設定	入社日を選択	-	-	-	必須	実装済	100%
+/employees/new	社員新規登録	入力フォーム	退職日設定	退職日を選択	-	-	-	任意	実装済	100%
+/employees/new	社員新規登録	入力フォーム	ステータス設定	在籍/退職のステータスを設定	-	-	-	デフォルト在籍	実装済	100%
+/employees/new	社員新規登録	データ送信	登録実行	社員情報を送信	/employees	POST	-		実装済	100%
+/employees/new	社員新規登録	ナビゲーション	キャンセルボタン	社員一覧へ戻る	-	-	-		実装済	100%
+/users	ユーザー一覧	統計表示	総ユーザー数表示	全ユーザーの総数表示	/users	GET	getUsers()		実装済	100%
+/users	ユーザー一覧	統計表示	ステータス別集計	アクティブ/非アクティブ/サスペンドの集計	/users	GET	getUsers()		実装済	100%
+/users	ユーザー一覧	統計表示	2FA有効化数表示	2FA有効化ユーザーの数	/users	GET	getUsers()		実装済	100%
+/users	ユーザー一覧	一覧表示	ユーザー一覧表示	ユーザーをテーブル形式で表示	/users	GET	getUsers()		実装済	100%
+/users	ユーザー一覧	ナビゲーション	新規作成ボタン	ユーザー新規作成画面へ遷移	-	-	-	/users/new	実装済	100%
+/users/new	ユーザー新規作成	データ取得	社員一覧取得	社員選択のためのデータ取得	/employees	GET	getEmployees()		実装済	100%
+/users/new	ユーザー新規作成	入力フォーム	社員選択	ユーザーに紐付ける社員を選択	-	-	-	必須	実装済	100%
+/users/new	ユーザー新規作成	入力フォーム	メールアドレス入力	ログイン用メールアドレスを入力	-	-	-	必須、ユニーク	実装済	100%
+/users/new	ユーザー新規作成	入力フォーム	パスワード入力	ログイン用パスワードを入力	-	-	-	必須、8文字以上	実装済	100%
+/users/new	ユーザー新規作成	入力フォーム	パスワード確認入力	パスワードの確認入力	-	-	-	必須	実装済	100%
+/users/new	ユーザー新規作成	入力フォーム	ステータス選択	ユーザーステータスを選択	-	-	-	デフォルトアクティブ	実装済	100%
+/users/new	ユーザー新規作成	入力フォーム	2FA設定	2要素認証の有効/無効を設定	-	-	-	デフォルト無効	実装済	100%
+/users/new	ユーザー新規作成	データ送信	作成実行	ユーザー情報を送信	/users	POST	-		実装済	100%
+/users/new	ユーザー新規作成	バリデーション	パスワード一致チェック	パスワードと確認入力の一致確認	-	-	-		実装済	100%
+/users/new	ユーザー新規作成	ナビゲーション	キャンセルボタン	ユーザー一覧へ戻る	-	-	-		実装済	100%
+/roles	権限一覧	統計表示	総ロール数表示	全権限ロールの総数表示	/roles	GET	getRoles()		実装済	100%
+/roles	権限一覧	統計表示	有効ロール数表示	有効な権限ロールの数	/roles	GET	getRoles()		実装済	100%
+/roles	権限一覧	統計表示	無効ロール数表示	無効な権限ロールの数	/roles	GET	getRoles()		実装済	100%
+/roles	権限一覧	一覧表示	ロール一覧表示	権限ロールをカード形式で表示	/roles	GET	getRoles()		実装済	100%
+/roles	権限一覧	一覧表示	権限詳細表示	各ロールの権限一覧を表示	-	-	-		実装済	100%
+/roles	権限一覧	ナビゲーション	新規作成ボタン	権限新規作成画面へ遷移	-	-	-	/roles/new	実装済	100%
+/roles	権限一覧	ナビゲーション	詳細リンク	権限詳細画面へ遷移	-	-	-	/roles/[id]（未実装）	未実装	0%
+/roles/new	権限新規作成	入力フォーム	ロール名入力	権限の名称を入力	-	-	-	必須	実装済	100%
+/roles/new	権限新規作成	入力フォーム	説明入力	権限の説明を入力	-	-	-	任意	実装済	100%
+/roles/new	権限新規作成	データ送信	作成実行	権限情報を送信	/roles	POST	-		実装済	100%
+/roles/new	権限新規作成	ナビゲーション	キャンセルボタン	権限一覧へ戻る	-	-	-		実装済	100%
+/promotions	プロモーション一覧	統計表示	総プロモーション数表示	全プロモーションの総数表示	/promotions	GET	getPromotions()		実装済	100%
+/promotions	プロモーション一覧	統計表示	有効プロモーション数表示	有効ステータスのプロモーション数	/promotions	GET	getPromotions()		実装済	100%
+/promotions	プロモーション一覧	統計表示	下書きプロモーション数表示	下書きステータスのプロモーション数	/promotions	GET	getPromotions()		実装済	100%
+/promotions	プロモーション一覧	統計表示	期限切れプロモーション数表示	期限切れステータスのプロモーション数	/promotions	GET	getPromotions()		実装済	100%
+/promotions	プロモーション一覧	一覧表示	プロモーション一覧表示	プロモーションの一覧を表示	/promotions	GET	getPromotions()		実装済	100%
+/promotions	プロモーション一覧	一覧表示	期間表示	開始日と終了日を表示	-	-	-		実装済	100%
+/promotions	プロモーション一覧	ナビゲーション	新規作成ボタン	プロモーション新規作成画面へ遷移	-	-	-	/promotions/new	実装済	100%
+/promotions/new	プロモーション新規作成	入力フォーム	タイトル入力	プロモーションのタイトルを入力	-	-	-	必須	実装済	100%
+/promotions/new	プロモーション新規作成	入力フォーム	説明入力	プロモーションの説明を入力	-	-	-	任意	実装済	100%
+/promotions/new	プロモーション新規作成	入力フォーム	内容入力	プロモーションの詳細内容を入力	-	-	-	任意	実装済	100%
+/promotions/new	プロモーション新規作成	入力フォーム	ステータス選択	ステータスを選択（下書き/有効/期限切れ）	-	-	-	デフォルト下書き	実装済	100%
+/promotions/new	プロモーション新規作成	入力フォーム	開始日設定	プロモーションの開始日を選択	-	-	-	必須	実装済	100%
+/promotions/new	プロモーション新規作成	入力フォーム	終了日設定	プロモーションの終了日を選択	-	-	-	任意	実装済	100%
+/promotions/new	プロモーション新規作成	データ送信	作成実行	プロモーション情報を送信	/promotions	POST	-		実装済	100%
+/promotions/new	プロモーション新規作成	ナビゲーション	キャンセルボタン	プロモーション一覧へ戻る	-	-	-		実装済	100%
+/events	イベント一覧	統計表示	総イベント数表示	全イベントの総数表示	/events	GET	getEvents()		実装済	100%
+/events	イベント一覧	統計表示	打ち合わせ数表示	打ち合わせタイプのイベント数	/events	GET	getEvents()		実装済	100%
+/events	イベント一覧	統計表示	契約数表示	契約タイプのイベント数	/events	GET	getEvents()		実装済	100%
+/events	イベント一覧	統計表示	見積もり数表示	見積もりタイプのイベント数	/events	GET	getEvents()		実装済	100%
+/events	イベント一覧	一覧表示	イベント一覧表示	イベントの一覧を表示	/events	GET	getEvents()		実装済	100%
+/events	イベント一覧	表示制御	タイプ別カラーバッジ	イベントタイプごとに色分けしたバッジ表示	-	-	-		実装済	100%
+/events	イベント一覧	ナビゲーション	新規作成ボタン	イベント新規作成画面へ遷移	-	-	-	/events/new	実装済	100%
+/events/new	イベント新規作成	データ取得	顧客一覧取得	顧客選択のためのデータ取得	/customers	GET	getCustomers()		実装済	100%
+/events/new	イベント新規作成	入力フォーム	顧客選択	イベントに関連する顧客を選択	-	-	-	任意	実装済	100%
+/events/new	イベント新規作成	入力フォーム	イベントタイプ選択	タイプを選択（問い合わせ/打ち合わせ/訪問/電話/メール/見積もり/契約/その他）	-	-	-	必須	実装済	100%
+/events/new	イベント新規作成	入力フォーム	タイトル入力	イベントのタイトルを入力	-	-	-	必須	実装済	100%
+/events/new	イベント新規作成	入力フォーム	説明入力	イベントの説明を入力	-	-	-	任意	実装済	100%
+/events/new	イベント新規作成	入力フォーム	イベント日時設定	イベントの実施日時を選択	-	-	-	必須	実装済	100%
+/events/new	イベント新規作成	入力フォーム	場所入力	イベントの実施場所を入力	-	-	-	任意	実装済	100%
+/events/new	イベント新規作成	データ送信	作成実行	イベント情報を送信	/events	POST	-		実装済	100%
+/events/new	イベント新規作成	ナビゲーション	キャンセルボタン	イベント一覧へ戻る	-	-	-		実装済	100%
+/master	マスタ管理	プレースホルダー	マスタ管理画面	マスタデータ管理機能（今後実装予定）	-	-	-	未実装	未実装	0%
+/templates	テンプレート管理	統計表示	総テンプレート数表示	全テンプレートの総数表示	/templates	GET	getTemplates()		実装済	100%
+/templates	テンプレート管理	統計表示	タイプ別集計	テンプレートタイプ別の集計	/templates	GET	getTemplates()		実装済	100%
+/templates	テンプレート管理	一覧表示	テンプレート一覧表示	テンプレートの一覧を表示	/templates	GET	getTemplates()		実装済	100%
+/templates	テンプレート管理	ナビゲーション	新規作成ボタン	テンプレート新規作成画面へ遷移	-	-	-	/templates/new	実装済	100%
+/templates/new	テンプレート新規作成	入力フォーム	タイプ選択	テンプレートのタイプを選択	-	-	-	必須	実装済	100%
+/templates/new	テンプレート新規作成	入力フォーム	名前入力	テンプレートの名前を入力	-	-	-	必須	実装済	100%
+/templates/new	テンプレート新規作成	入力フォーム	説明入力	テンプレートの説明を入力	-	-	-	任意	実装済	100%
+/templates/new	テンプレート新規作成	入力フォーム	コンテンツ入力	テンプレートの本文を入力	-	-	-	必須	実装済	100%
+/templates/new	テンプレート新規作成	入力フォーム	変数プレースホルダー設定	動的変数のプレースホルダーを設定	-	-	-	{{変数名}}形式	実装済	100%
+/templates/new	テンプレート新規作成	データ送信	作成実行	テンプレート情報を送信	/templates	POST	-		実装済	100%
+/templates/new	テンプレート新規作成	ナビゲーション	キャンセルボタン	テンプレート一覧へ戻る	-	-	-		実装済	100%

@@ -1,0 +1,5 @@
+# DevContainer用の一時ファイル/ディレクトリを除外
+.mysql_data/
+**/volume/
+nginx/volume/logs/ 
+*.sql

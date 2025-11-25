@@ -1,0 +1,144 @@
+# 🚀 緊急ミッション：10パターンUIデモ開発
+
+## 状況
+明日、1社の顧客に10種類の異なるUIデモを見せる。
+今日中（4-6時間）でローカルで動くプロトタイプを完成させる。
+
+## 指示
+Next.js + Shadcn/ui で10パターンのUIバリエーションを爆速開発してください。
+
+## YOLOモード
+- 見た目重視、動けばOK
+- ハードコード・コピペOK
+- テスト・型安全性・パフォーマンス無視
+- 完璧主義捨てる
+
+## 技術スタック
+- Next.js 14 (App Router) + TypeScript
+- Shadcn/ui + TailwindCSS
+- Recharts, react-data-grid, gantt-task-react
+
+## 作業手順
+
+### 1. プロジェクト作成（30分）
+```bash
+cd /src
+npx create-next-app@latest web
+# TypeScript: Yes, Tailwind: Yes, App Router: Yes
+
+cd web
+npx shadcn-ui@latest init
+npx shadcn-ui@latest add button card input table badge dialog select avatar dropdown-menu
+npm install recharts date-fns lucide-react @tanstack/react-table react-hot-toast react-data-grid gantt-task-react
+```
+
+### 2. 共通データ作成（10分）
+`lib/mock-data.ts` を作成：
+- mockCustomers（5-10件）
+- mockEstimates（見積5-10件、各5明細）
+- mockConstructions（工事5-10件）
+- mockTasks（各工事に5タスク）
+- mockKPIs（進行中工事、売上、未回収金、見積数）
+
+### 3. トップページ（20分）
+`app/page.tsx`：10デモへのリンクカード一覧
+各カード：タイトル、説明、ターゲットユーザー、色・アイコン
+
+### 4. 10パターン実装（3-4時間）
+
+#### 各デモの最小構成（顧客一覧、見積、工事管理のいずれかでOK）
+
+1. **Demo 1: ダッシュボード重視型（60分）**
+   - KPIカード4つ、売上グラフ、工事進捗リスト
+   - 青系配色、経営者向け
+
+2. **Demo 2: Excel風（20分）**
+   - react-data-grid使用、見積グリッド
+   - 緑系配色、事務員向け
+
+3. **Demo 3: ビジュアル重視（20分）**
+   - カード大量、カラフル、グラデーション
+   - 若手向け
+
+4. **Demo 4: データテーブル（20分）**
+   - 密度の高いテーブル、フィルタ・ソート
+   - グレー系、経理向け
+
+5. **Demo 5: ガントチャート（30分）**
+   - gantt-task-react使用、工程表中心
+   - オレンジ系、現場監督向け
+
+6. **Demo 6: モバイルファースト（30分）**
+   - max-width: 480px、大きなボタン、縦スクロール
+   - 営業・現場向け
+
+7. **Demo 7: ミニマリスト（20分）**
+   - 白基調、余白多め、必要最小限
+   - シンプル派向け
+
+8. **Demo 8: リッチUI（30分）**
+   - グラスモーフィズム、グラデーション、アニメーション
+   - 紫・ピンク系、先進的企業向け
+
+9. **Demo 9: レガシー風（20分）**
+   - 青×白、従来型テーブル、メニューバー
+   - 保守的企業向け
+
+10. **Demo 10: オールインワン（25分）**
+    - タブ切替で複数ビュー、全機能網羅
+    - 全部入り
+
+### 5. 動作確認（15分）
+```bash
+npm run dev
+# http://localhost:3000
+```
+全デモ画面遷移確認
+
+## プロジェクト構造
+```
+web/
+├── app/
+│   ├── page.tsx          # 10デモリンク一覧
+│   ├── demo1/page.tsx    # Pattern 1
+│   ├── demo2/page.tsx    # Pattern 2
+│   └── ...
+├── components/shared/
+└── lib/mock-data.ts
+```
+
+## 重要
+- Demo 1に時間をかけ、その後コピペで他パターン作成
+- CSSとレイアウトだけ変える
+- データ・ロジックは共通
+- 詰まったら次へ、完璧不要
+
+## 時間配分
+1. セットアップ: 30分
+2. 共通データ: 10分
+3. トップページ: 20分
+4. Demo 1: 60分
+5. Demo 2-4: 各20分 = 60分
+6. Demo 5-7: 各30分 = 90分
+7. Demo 8-10: 各25分 = 75分
+8. 最終調整: 15分
+合計: 4.5時間
+
+## エラー対処
+TypeScriptエラーは `next.config.js` で無視：
+```js
+module.exports = {
+  typescript: { ignoreBuildErrors: true },
+  eslint: { ignoreDuringBuilds: true }
+}
+```
+
+## 開始コマンド
+```bash
+cd /src
+npx create-next-app@latest web
+```
+
+**詳細は `/src/docs/ai-agent-prompt.md` を参照**
+
+では開始してください！🚀

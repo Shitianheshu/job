@@ -1,0 +1,4642 @@
+openapi: 3.0.3
+info:
+  title: 建設業統合基幹システム API
+  description: |
+    ANDPAD + AnyONE 統合システムのバックエンドAPI仕様書
+
+    ## 概要
+    建設業向けの統合基幹システムのRESTful APIです。
+    顧客管理、物件管理、工事管理、スケジュール管理、文書管理などの機能を提供します。
+
+    ## 認証
+    JWT (JSON Web Token) ベースの認証を使用します。
+    ログイン後に取得したトークンを`Authorization: Bearer {token}`ヘッダーに含めてリクエストしてください。
+
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@example.com
+
+servers:
+  - url: http://localhost:3001/api
+    description: 開発環境 (Next.js)
+  - url: http://localhost:8000/api/v1
+    description: 開発環境 (Laravel)
+  - url: https://api.example.com/v1
+    description: 本番環境
+
+tags:
+  - name: 認証
+    description: 認証関連のエンドポイント
+  - name: 顧客
+    description: 顧客管理
+  - name: 物件
+    description: 物件管理
+  - name: 工事
+    description: 工事プロジェクト管理
+  - name: スケジュール
+    description: 工事スケジュール管理
+  - name: マイルストーン
+    description: プロジェクトマイルストーン
+  - name: 文書
+    description: 文書ファイル管理
+  - name: 写真
+    description: 現場写真管理
+  - name: ユーザー
+    description: システムユーザー管理
+  - name: 従業員
+    description: 従業員管理
+  - name: ロール
+    description: 権限ロール管理
+  - name: 工事メンバー
+    description: 工事プロジェクトメンバー管理
+  - name: イベント
+    description: 顧客イベント管理
+  - name: 社内メモ
+    description: 工事社内メモ
+  - name: 資材
+    description: 資材マスタ
+  - name: 取引先
+    description: 取引先マスタ
+  - name: 販促
+    description: 販促情報管理
+  - name: レポート
+    description: レポート生成
+  - name: その他
+    description: その他のエンドポイント
+
+paths:
+  # ============================================
+  # 認証
+  # ============================================
+  /auth/login:
+    post:
+      tags:
+        - 認証
+      summary: ログイン
+      description: メールアドレスとパスワードでログインし、認証トークンを取得します
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: user@example.com
+                password:
+                  type: string
+                  format: password
+                  example: password123
+      responses:
+        '200':
+          description: ログイン成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  user:
+                    $ref: '#/components/schemas/User'
+                  token:
+                    type: string
+                    description: JWT認証トークン
+                    example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 顧客管理
+  # ============================================
+  /customers:
+    get:
+      tags:
+        - 顧客
+      summary: 顧客一覧取得
+      description: 全顧客の一覧を取得します（営業担当、物件、工事を含む）
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/LimitParam'
+        - name: customerType
+          in: query
+          description: 顧客種別でフィルタ
+          schema:
+            $ref: '#/components/schemas/CustomerType'
+        - name: search
+          in: query
+          description: 顧客名または顧客コードで検索
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Customer'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - 顧客
+      summary: 顧客新規作成
+      description: 新しい顧客を作成します
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /customers/{id}:
+    get:
+      tags:
+        - 顧客
+      summary: 顧客詳細取得
+      description: 指定IDの顧客詳細を取得します
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - 顧客
+      summary: 顧客更新
+      description: 指定IDの顧客情報を更新します
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - 顧客
+      summary: 顧客削除
+      description: 指定IDの顧客を削除します
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 物件管理
+  # ============================================
+  /properties:
+    get:
+      tags:
+        - 物件
+      summary: 物件一覧取得
+      description: 全物件の一覧を取得します
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/LimitParam'
+        - name: propertyType
+          in: query
+          description: 物件種別でフィルタ
+          schema:
+            $ref: '#/components/schemas/PropertyType'
+        - name: customerId
+          in: query
+          description: 顧客IDでフィルタ
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Property'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - 物件
+      summary: 物件新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PropertyInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /properties/{id}:
+    get:
+      tags:
+        - 物件
+      summary: 物件詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - 物件
+      summary: 物件更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PropertyInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - 物件
+      summary: 物件削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+
+  # ============================================
+  # 工事管理
+  # ============================================
+  /constructions:
+    get:
+      tags:
+        - 工事
+      summary: 工事一覧取得
+      description: 全工事プロジェクトの一覧を取得します
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/LimitParam'
+        - name: status
+          in: query
+          description: 工事ステータスでフィルタ
+          schema:
+            $ref: '#/components/schemas/ConstructionStatus'
+        - name: customerId
+          in: query
+          description: 顧客IDでフィルタ
+          schema:
+            type: string
+        - name: propertyId
+          in: query
+          description: 物件IDでフィルタ
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Construction'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - 工事
+      summary: 工事新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConstructionInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Construction'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /constructions/{id}:
+    get:
+      tags:
+        - 工事
+      summary: 工事詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Construction'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - 工事
+      summary: 工事更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConstructionInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Construction'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - 工事
+      summary: 工事削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+
+  # ============================================
+  # スケジュール管理
+  # ============================================
+  /schedules:
+    get:
+      tags:
+        - スケジュール
+      summary: スケジュール一覧取得
+      description: 工程スケジュールの一覧を取得します。階層構造と依存関係を含みます。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: constructionId
+          in: query
+          description: 工事IDでフィルタ
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Schedule'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - スケジュール
+      summary: スケジュール新規作成
+      description: 新しい工程スケジュールを作成します
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /schedules/{id}:
+    get:
+      tags:
+        - スケジュール
+      summary: スケジュール詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - スケジュール
+      summary: スケジュール更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - スケジュール
+      summary: スケジュール削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # マイルストーン管理
+  # ============================================
+  /milestones:
+    get:
+      tags:
+        - マイルストーン
+      summary: マイルストーン一覧取得
+      description: プロジェクトマイルストーンの一覧を取得します
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: constructionId
+          in: query
+          description: 工事IDでフィルタ
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Milestone'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - マイルストーン
+      summary: マイルストーン新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MilestoneInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Milestone'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /milestones/{id}:
+    get:
+      tags:
+        - マイルストーン
+      summary: マイルストーン詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Milestone'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - マイルストーン
+      summary: マイルストーン更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MilestoneInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Milestone'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - マイルストーン
+      summary: マイルストーン削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 文書管理
+  # ============================================
+  /documents:
+    get:
+      tags:
+        - 文書
+      summary: 文書一覧取得
+      description: 文書ファイルの一覧を取得します
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: constructionId
+          in: query
+          description: 工事IDでフィルタ
+          schema:
+            type: string
+        - name: folderId
+          in: query
+          description: フォルダIDでフィルタ
+          schema:
+            type: string
+        - name: isPublic
+          in: query
+          description: 公開フラグでフィルタ
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Document'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - 文書
+      summary: 文書新規作成
+      description: 新しい文書メタデータを作成します
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /documents/{id}:
+    get:
+      tags:
+        - 文書
+      summary: 文書詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - 文書
+      summary: 文書更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - 文書
+      summary: 文書削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 文書フォルダ管理
+  # ============================================
+  /document-folders:
+    get:
+      tags:
+        - 文書
+      summary: 文書フォルダ一覧取得
+      description: 文書フォルダの一覧を取得します。階層構造を含みます。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: constructionId
+          in: query
+          description: 工事IDでフィルタ
+          schema:
+            type: string
+        - name: parentId
+          in: query
+          description: 親フォルダIDでフィルタ
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocumentFolder'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - 文書
+      summary: 文書フォルダ新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentFolderInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentFolder'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /document-folders/{id}:
+    get:
+      tags:
+        - 文書
+      summary: 文書フォルダ詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentFolder'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - 文書
+      summary: 文書フォルダ更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentFolderInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentFolder'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - 文書
+      summary: 文書フォルダ削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 写真管理
+  # ============================================
+  /photos:
+    get:
+      tags:
+        - 写真
+      summary: 写真一覧取得
+      description: 現場写真の一覧を取得します。位置情報を含みます。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: constructionId
+          in: query
+          description: 工事IDでフィルタ
+          schema:
+            type: string
+        - name: folderId
+          in: query
+          description: フォルダIDでフィルタ
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Photo'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - 写真
+      summary: 写真新規作成
+      description: 新しい写真メタデータを作成します
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PhotoInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Photo'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /photos/{id}:
+    get:
+      tags:
+        - 写真
+      summary: 写真詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Photo'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - 写真
+      summary: 写真更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PhotoInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Photo'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - 写真
+      summary: 写真削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 写真フォルダ管理
+  # ============================================
+  /photo-folders:
+    get:
+      tags:
+        - 写真
+      summary: 写真フォルダ一覧取得
+      description: 写真フォルダの一覧を取得します。階層構造を含みます。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: constructionId
+          in: query
+          description: 工事IDでフィルタ
+          schema:
+            type: string
+        - name: parentId
+          in: query
+          description: 親フォルダIDでフィルタ
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PhotoFolder'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - 写真
+      summary: 写真フォルダ新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PhotoFolderInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PhotoFolder'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /photo-folders/{id}:
+    get:
+      tags:
+        - 写真
+      summary: 写真フォルダ詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PhotoFolder'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - 写真
+      summary: 写真フォルダ更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PhotoFolderInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PhotoFolder'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - 写真
+      summary: 写真フォルダ削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 写真台帳管理
+  # ============================================
+  /photo-albums:
+    get:
+      tags:
+        - 写真
+      summary: 写真台帳一覧取得
+      description: 写真台帳の一覧を取得します
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: constructionId
+          in: query
+          description: 工事IDでフィルタ
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PhotoAlbum'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - 写真
+      summary: 写真台帳新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PhotoAlbumInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PhotoAlbum'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /photo-albums/{id}:
+    get:
+      tags:
+        - 写真
+      summary: 写真台帳詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PhotoAlbum'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - 写真
+      summary: 写真台帳更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PhotoAlbumInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PhotoAlbum'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - 写真
+      summary: 写真台帳削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /photo-albums/{id}/pdf:
+    get:
+      tags:
+        - 写真
+      summary: 写真台帳PDF生成
+      description: 指定した写真台帳をPDF形式で出力します
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: PDF生成成功
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # ユーザー管理
+  # ============================================
+  /users:
+    get:
+      tags:
+        - ユーザー
+      summary: ユーザー一覧取得
+      description: システムユーザーの一覧を取得します。従業員情報とロールを含みます。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - ユーザー
+      summary: ユーザー新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /users/{id}:
+    get:
+      tags:
+        - ユーザー
+      summary: ユーザー詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - ユーザー
+      summary: ユーザー更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - ユーザー
+      summary: ユーザー削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 従業員管理
+  # ============================================
+  /employees:
+    get:
+      tags:
+        - 従業員
+      summary: 従業員一覧取得
+      description: 従業員の一覧を取得します。部署情報を含みます。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Employee'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /employees/{id}:
+    get:
+      tags:
+        - 従業員
+      summary: 従業員詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # ロール管理
+  # ============================================
+  /roles:
+    get:
+      tags:
+        - ロール
+      summary: ロール一覧取得
+      description: 権限ロールの一覧を取得します。権限とユーザー数を含みます。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Role'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - ロール
+      summary: ロール新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /roles/{id}:
+    get:
+      tags:
+        - ロール
+      summary: ロール詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - ロール
+      summary: ロール更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - ロール
+      summary: ロール削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 工事メンバー管理
+  # ============================================
+  /construction-members:
+    get:
+      tags:
+        - 工事メンバー
+      summary: 工事メンバー一覧取得
+      description: 工事プロジェクトのメンバー一覧を取得します
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: constructionId
+          in: query
+          description: 工事IDでフィルタ
+          schema:
+            type: string
+        - name: employeeId
+          in: query
+          description: 従業員IDでフィルタ
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ConstructionMember'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - 工事メンバー
+      summary: 工事メンバー新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConstructionMemberInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConstructionMember'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /construction-members/{id}:
+    get:
+      tags:
+        - 工事メンバー
+      summary: 工事メンバー詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConstructionMember'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - 工事メンバー
+      summary: 工事メンバー更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConstructionMemberInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConstructionMember'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - 工事メンバー
+      summary: 工事メンバー削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # イベント管理
+  # ============================================
+  /events:
+    get:
+      tags:
+        - イベント
+      summary: イベント一覧取得
+      description: 顧客イベントの一覧を取得します
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: customerId
+          in: query
+          description: 顧客IDでフィルタ
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - イベント
+      summary: イベント新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /events/{id}:
+    get:
+      tags:
+        - イベント
+      summary: イベント詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - イベント
+      summary: イベント更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - イベント
+      summary: イベント削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 社内メモ管理
+  # ============================================
+  /internal-memos:
+    get:
+      tags:
+        - 社内メモ
+      summary: 社内メモ一覧取得
+      description: 工事の社内メモ一覧を取得します
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: constructionId
+          in: query
+          description: 工事IDでフィルタ
+          schema:
+            type: string
+        - name: isPinned
+          in: query
+          description: ピン留めフラグでフィルタ
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/InternalMemo'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - 社内メモ
+      summary: 社内メモ新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InternalMemoInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalMemo'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /internal-memos/{id}:
+    get:
+      tags:
+        - 社内メモ
+      summary: 社内メモ詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalMemo'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - 社内メモ
+      summary: 社内メモ更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InternalMemoInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalMemo'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - 社内メモ
+      summary: 社内メモ削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 資材管理
+  # ============================================
+  /materials:
+    get:
+      tags:
+        - 資材
+      summary: 資材一覧取得
+      description: 資材マスタの一覧を取得します
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Material'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /materials/{id}:
+    get:
+      tags:
+        - 資材
+      summary: 資材詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Material'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 取引先管理
+  # ============================================
+  /vendors:
+    get:
+      tags:
+        - 取引先
+      summary: 取引先一覧取得
+      description: 取引先マスタの一覧を取得します
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Vendor'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /vendors/{id}:
+    get:
+      tags:
+        - 取引先
+      summary: 取引先詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vendor'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # 販促情報管理
+  # ============================================
+  /promotions:
+    get:
+      tags:
+        - 販促
+      summary: 販促情報一覧取得
+      description: 販促情報の一覧を取得します
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          description: ステータスでフィルタ
+          schema:
+            $ref: '#/components/schemas/PromotionStatus'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Promotion'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - 販促
+      summary: 販促情報新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromotionInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Promotion'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /promotions/{id}:
+    get:
+      tags:
+        - 販促
+      summary: 販促情報詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Promotion'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - 販促
+      summary: 販促情報更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromotionInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Promotion'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - 販促
+      summary: 販促情報削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # レポート管理
+  # ============================================
+  /reports:
+    get:
+      tags:
+        - レポート
+      summary: レポート一覧取得
+      description: レポートの一覧を取得します
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: constructionId
+          in: query
+          description: 工事IDでフィルタ
+          schema:
+            type: string
+        - name: customerId
+          in: query
+          description: 顧客IDでフィルタ
+          schema:
+            type: string
+        - name: propertyId
+          in: query
+          description: 物件IDでフィルタ
+          schema:
+            type: string
+        - name: reportType
+          in: query
+          description: レポート種別でフィルタ
+          schema:
+            $ref: '#/components/schemas/ReportType'
+        - name: status
+          in: query
+          description: ステータスでフィルタ
+          schema:
+            $ref: '#/components/schemas/ReportStatus'
+        - name: createdBy
+          in: query
+          description: 作成者IDでフィルタ
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Report'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - レポート
+      summary: レポート新規作成
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportInput'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /reports/{id}:
+    get:
+      tags:
+        - レポート
+      summary: レポート詳細取得
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - レポート
+      summary: レポート更新
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportInput'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - レポート
+      summary: レポート削除
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 削除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # ============================================
+  # ファイルアップロード
+  # ============================================
+  /upload:
+    post:
+      tags:
+        - その他
+      summary: ファイルアップロード
+      description: 写真または文書ファイルをアップロードします
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+                - type
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: アップロードするファイル
+                type:
+                  type: string
+                  enum: [photo, document]
+                  description: ファイルタイプ
+      responses:
+        '201':
+          description: アップロード成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fileName:
+                    type: string
+                    example: 1234567890_image.jpg
+                  filePath:
+                    type: string
+                    example: /uploads/photos/1234567890_image.jpg
+                  fileSize:
+                    type: integer
+                    example: 524288
+                  mimeType:
+                    type: string
+                    example: image/jpeg
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+# ============================================
+# コンポーネント定義
+# ============================================
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT認証トークン
+
+  parameters:
+    IdParam:
+      name: id
+      in: path
+      required: true
+      description: リソースID
+      schema:
+        type: string
+        example: cm2abc123xyz
+
+    PageParam:
+      name: page
+      in: query
+      description: ページ番号（1から開始）
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+
+    LimitParam:
+      name: limit
+      in: query
+      description: 1ページあたりの件数
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+
+  responses:
+    BadRequest:
+      description: リクエストが不正です
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    Unauthorized:
+      description: 認証が必要です
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    NotFound:
+      description: リソースが見つかりません
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    InternalServerError:
+      description: サーバーエラー
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+  schemas:
+    # ============================================
+    # 共通スキーマ
+    # ============================================
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: エラーメッセージ
+          example: Failed to fetch customers
+
+    # ============================================
+    # Enumスキーマ
+    # ============================================
+    CustomerType:
+      type: string
+      enum:
+        - CORPORATE
+        - INDIVIDUAL
+      description: |
+        顧客種別
+        - CORPORATE: 法人
+        - INDIVIDUAL: 個人
+
+    PropertyType:
+      type: string
+      enum:
+        - OFFICE_BUILDING
+        - HOUSE
+        - APARTMENT
+      description: |
+        物件種別
+        - OFFICE_BUILDING: オフィスビル
+        - HOUSE: 戸建住宅
+        - APARTMENT: マンション
+
+    ConstructionStatus:
+      type: string
+      enum:
+        - PLANNING
+        - IN_PROGRESS
+        - COMPLETED
+        - CANCELED
+      description: |
+        工事ステータス
+        - PLANNING: 計画中
+        - IN_PROGRESS: 施工中
+        - COMPLETED: 完了
+        - CANCELED: キャンセル
+
+    BudgetCategoryType:
+      type: string
+      enum:
+        - MATERIALS
+        - LABOR
+        - SUBCONTRACT
+        - EXPENSES
+      description: |
+        予算カテゴリ
+        - MATERIALS: 材料費
+        - LABOR: 労務費
+        - SUBCONTRACT: 外注費
+        - EXPENSES: 経費
+
+    ScheduleStatus:
+      type: string
+      enum:
+        - NOT_STARTED
+        - IN_PROGRESS
+        - COMPLETED
+        - DELAYED
+        - CANCELED
+      description: |
+        工程ステータス
+        - NOT_STARTED: 未着手
+        - IN_PROGRESS: 進行中
+        - COMPLETED: 完了
+        - DELAYED: 遅延
+        - CANCELED: キャンセル
+
+    MilestoneStatus:
+      type: string
+      enum:
+        - PENDING
+        - IN_PROGRESS
+        - COMPLETED
+        - DELAYED
+      description: |
+        マイルストーンステータス
+        - PENDING: 未着手
+        - IN_PROGRESS: 進行中
+        - COMPLETED: 完了
+        - DELAYED: 遅延
+
+    UserStatus:
+      type: string
+      enum:
+        - ACTIVE
+        - INACTIVE
+        - SUSPENDED
+      description: |
+        ユーザーステータス
+        - ACTIVE: 有効
+        - INACTIVE: 無効
+        - SUSPENDED: 停止中
+
+    EventType:
+      type: string
+      enum:
+        - MEETING
+        - PHONE_CALL
+        - EMAIL
+        - SITE_VISIT
+        - OTHER
+      description: |
+        イベントタイプ
+        - MEETING: 打ち合わせ
+        - PHONE_CALL: 電話
+        - EMAIL: メール
+        - SITE_VISIT: 現場訪問
+        - OTHER: その他
+
+    PromotionStatus:
+      type: string
+      enum:
+        - DRAFT
+        - ACTIVE
+        - INACTIVE
+        - EXPIRED
+      description: |
+        販促ステータス
+        - DRAFT: 下書き
+        - ACTIVE: 有効
+        - INACTIVE: 無効
+        - EXPIRED: 期限切れ
+
+    ReportStatus:
+      type: string
+      enum:
+        - DRAFT
+        - SUBMITTED
+        - APPROVED
+        - REJECTED
+      description: |
+        レポートステータス
+        - DRAFT: 下書き
+        - SUBMITTED: 提出済
+        - APPROVED: 承認済
+        - REJECTED: 却下
+
+    ReportType:
+      type: string
+      enum:
+        - DAILY_REPORT
+        - PROGRESS_REPORT
+        - SALES_REPORT
+        - OTHER
+      description: |
+        レポート種別
+        - DAILY_REPORT: 日報
+        - PROGRESS_REPORT: 進捗報告
+        - SALES_REPORT: 営業報告
+        - OTHER: その他
+
+    VendorType:
+      type: string
+      enum:
+        - SUBCONTRACTOR
+        - SUPPLIER
+        - BOTH
+      description: |
+        取引先種別
+        - SUBCONTRACTOR: 協力会社
+        - SUPPLIER: 資材仕入先
+        - BOTH: 両方
+
+    DependencyType:
+      type: string
+      enum:
+        - FINISH_TO_START
+        - START_TO_START
+        - FINISH_TO_FINISH
+        - START_TO_FINISH
+      description: |
+        依存関係タイプ
+        - FINISH_TO_START: 完了→開始
+        - START_TO_START: 開始→開始
+        - FINISH_TO_FINISH: 完了→完了
+        - START_TO_FINISH: 開始→完了
+
+    # ============================================
+    # エンティティスキーマ
+    # ============================================
+    Customer:
+      type: object
+      properties:
+        id:
+          type: string
+          example: cm2abc123xyz
+        name:
+          type: string
+          description: 顧客名
+          example: 株式会社サンプル
+        kana:
+          type: string
+          description: 顧客名カナ
+          example: カブシキガイシャサンプル
+        customerType:
+          $ref: '#/components/schemas/CustomerType'
+        postalCode:
+          type: string
+          example: 100-0001
+        address:
+          type: string
+          example: 東京都千代田区千代田1-1
+        phone:
+          type: string
+          example: 03-1234-5678
+        email:
+          type: string
+          format: email
+          example: contact@example.com
+        representative:
+          type: string
+          description: 代表者名
+          example: 山田太郎
+        contactPerson:
+          type: string
+          description: 担当者名
+          example: 鈴木花子
+        salesRepId:
+          type: string
+          nullable: true
+          description: 営業担当者ID
+        salesRep:
+          $ref: '#/components/schemas/Employee'
+        notes:
+          type: string
+          nullable: true
+          description: 備考
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        properties:
+          type: array
+          items:
+            $ref: '#/components/schemas/Property'
+        constructions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Construction'
+
+    CustomerInput:
+      type: object
+      required:
+        - name
+        - customerType
+      properties:
+        name:
+          type: string
+          example: 株式会社サンプル
+        kana:
+          type: string
+          example: カブシキガイシャサンプル
+        customerType:
+          $ref: '#/components/schemas/CustomerType'
+        postalCode:
+          type: string
+          example: 100-0001
+        address:
+          type: string
+          example: 東京都千代田区千代田1-1
+        phone:
+          type: string
+          example: 03-1234-5678
+        email:
+          type: string
+          format: email
+          example: contact@example.com
+        representative:
+          type: string
+          example: 山田太郎
+        contactPerson:
+          type: string
+          example: 鈴木花子
+        salesRepId:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+
+    Property:
+      type: object
+      properties:
+        id:
+          type: string
+        customerId:
+          type: string
+        customer:
+          $ref: '#/components/schemas/Customer'
+        name:
+          type: string
+          description: 物件名
+          example: サンプルビル
+        propertyType:
+          $ref: '#/components/schemas/PropertyType'
+        postalCode:
+          type: string
+        address:
+          type: string
+          example: 東京都千代田区千代田1-1
+        structure:
+          type: string
+          description: 構造
+          example: SRC造
+        floors:
+          type: integer
+          description: 階数
+        totalFloorArea:
+          type: number
+          format: float
+          description: 延床面積（㎡）
+        buildYear:
+          type: integer
+          description: 築年
+        owner:
+          type: string
+          description: 所有者
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        constructions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Construction'
+
+    PropertyInput:
+      type: object
+      required:
+        - customerId
+        - name
+        - propertyType
+      properties:
+        customerId:
+          type: string
+        name:
+          type: string
+        propertyType:
+          $ref: '#/components/schemas/PropertyType'
+        postalCode:
+          type: string
+        address:
+          type: string
+        structure:
+          type: string
+        floors:
+          type: integer
+        totalFloorArea:
+          type: number
+          format: float
+        buildYear:
+          type: integer
+        owner:
+          type: string
+        notes:
+          type: string
+          nullable: true
+
+    Construction:
+      type: object
+      properties:
+        id:
+          type: string
+        customerId:
+          type: string
+        customer:
+          $ref: '#/components/schemas/Customer'
+        propertyId:
+          type: string
+        property:
+          $ref: '#/components/schemas/Property'
+        name:
+          type: string
+          description: 工事名
+          example: サンプルビル改修工事
+        constructionTypeId:
+          type: string
+          nullable: true
+        constructionType:
+          $ref: '#/components/schemas/ConstructionType'
+        managerId:
+          type: string
+          nullable: true
+          description: 工事担当者ID
+        manager:
+          $ref: '#/components/schemas/Employee'
+        location:
+          type: string
+          description: 施工場所
+        startDate:
+          type: string
+          format: date
+          nullable: true
+          description: 着工日
+        endDate:
+          type: string
+          format: date
+          nullable: true
+          description: 完了予定日
+        actualEndDate:
+          type: string
+          format: date
+          nullable: true
+          description: 実際の完了日
+        budget:
+          type: number
+          format: float
+          description: 予算総額
+        spent:
+          type: number
+          format: float
+          description: 実績総額
+        status:
+          $ref: '#/components/schemas/ConstructionStatus'
+        progress:
+          type: integer
+          description: 進捗率（%）
+          minimum: 0
+          maximum: 100
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        budgetCategories:
+          type: array
+          items:
+            $ref: '#/components/schemas/BudgetCategory'
+
+    ConstructionInput:
+      type: object
+      required:
+        - customerId
+        - propertyId
+        - name
+      properties:
+        customerId:
+          type: string
+        propertyId:
+          type: string
+        name:
+          type: string
+        constructionTypeId:
+          type: string
+          nullable: true
+        managerId:
+          type: string
+          nullable: true
+        location:
+          type: string
+        startDate:
+          type: string
+          format: date
+          nullable: true
+        endDate:
+          type: string
+          format: date
+          nullable: true
+        actualEndDate:
+          type: string
+          format: date
+          nullable: true
+        budget:
+          type: number
+          format: float
+          default: 0
+        spent:
+          type: number
+          format: float
+          default: 0
+        status:
+          $ref: '#/components/schemas/ConstructionStatus'
+          default: PLANNING
+        progress:
+          type: integer
+          default: 0
+          minimum: 0
+          maximum: 100
+        notes:
+          type: string
+          nullable: true
+
+    ConstructionType:
+      type: object
+      properties:
+        id:
+          type: string
+        code:
+          type: string
+          description: 工事種別コード
+        name:
+          type: string
+          description: 工事種別名
+          example: リフォーム
+        standardDuration:
+          type: integer
+          description: 標準工期（日数）
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    BudgetCategory:
+      type: object
+      properties:
+        id:
+          type: string
+        constructionId:
+          type: string
+        category:
+          $ref: '#/components/schemas/BudgetCategoryType'
+        budget:
+          type: number
+          format: float
+          description: 予算額
+        actual:
+          type: number
+          format: float
+          description: 実績額
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BudgetItem'
+
+    BudgetItem:
+      type: object
+      properties:
+        id:
+          type: string
+        categoryId:
+          type: string
+        name:
+          type: string
+          description: 項目名
+        budget:
+          type: number
+          format: float
+          description: 予算額
+        actual:
+          type: number
+          format: float
+          description: 実績額
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Schedule:
+      type: object
+      properties:
+        id:
+          type: string
+        constructionId:
+          type: string
+        construction:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        name:
+          type: string
+          description: 工程名
+        description:
+          type: string
+          nullable: true
+          description: 説明
+        startDate:
+          type: string
+          format: date
+          description: 開始日
+        endDate:
+          type: string
+          format: date
+          description: 終了日
+        actualStartDate:
+          type: string
+          format: date
+          nullable: true
+          description: 実開始日
+        actualEndDate:
+          type: string
+          format: date
+          nullable: true
+          description: 実終了日
+        status:
+          $ref: '#/components/schemas/ScheduleStatus'
+        progress:
+          type: integer
+          description: 進捗率（0-100）
+        assignedTo:
+          type: string
+          nullable: true
+          description: 担当者ID
+        assignee:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            email:
+              type: string
+        parentId:
+          type: string
+          nullable: true
+          description: 親工程ID
+        parent:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        children:
+          type: array
+          description: 子工程
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              startDate:
+                type: string
+                format: date
+              endDate:
+                type: string
+                format: date
+              progress:
+                type: integer
+              status:
+                $ref: '#/components/schemas/ScheduleStatus'
+        order:
+          type: integer
+          description: 順序
+        isDraft:
+          type: boolean
+          description: 下書きフラグ
+        dependencies:
+          type: array
+          description: この工程が依存している工程
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              to:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+              type:
+                $ref: '#/components/schemas/DependencyType'
+              lag:
+                type: integer
+        dependents:
+          type: array
+          description: この工程に依存している工程
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              from:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+              type:
+                $ref: '#/components/schemas/DependencyType'
+              lag:
+                type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ScheduleInput:
+      type: object
+      required:
+        - constructionId
+        - name
+        - startDate
+        - endDate
+      properties:
+        constructionId:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        actualStartDate:
+          type: string
+          format: date
+          nullable: true
+        actualEndDate:
+          type: string
+          format: date
+          nullable: true
+        status:
+          $ref: '#/components/schemas/ScheduleStatus'
+          default: NOT_STARTED
+        progress:
+          type: integer
+          default: 0
+          minimum: 0
+          maximum: 100
+        assignedTo:
+          type: string
+          nullable: true
+        parentId:
+          type: string
+          nullable: true
+        order:
+          type: integer
+          default: 0
+        isDraft:
+          type: boolean
+          default: false
+
+    Milestone:
+      type: object
+      properties:
+        id:
+          type: string
+        constructionId:
+          type: string
+        construction:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        name:
+          type: string
+          description: マイルストーン名
+        description:
+          type: string
+          nullable: true
+        targetDate:
+          type: string
+          format: date
+          description: 目標日
+        actualDate:
+          type: string
+          format: date
+          nullable: true
+          description: 実績日
+        status:
+          $ref: '#/components/schemas/MilestoneStatus'
+        order:
+          type: integer
+          description: 順序
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    MilestoneInput:
+      type: object
+      required:
+        - constructionId
+        - name
+        - targetDate
+      properties:
+        constructionId:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        targetDate:
+          type: string
+          format: date
+        actualDate:
+          type: string
+          format: date
+          nullable: true
+        status:
+          $ref: '#/components/schemas/MilestoneStatus'
+          default: PENDING
+        order:
+          type: integer
+          default: 0
+
+    Document:
+      type: object
+      properties:
+        id:
+          type: string
+        constructionId:
+          type: string
+        construction:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        folderId:
+          type: string
+          nullable: true
+        folder:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        fileName:
+          type: string
+          description: ファイル名
+        filePath:
+          type: string
+          description: ファイルパス
+        fileSize:
+          type: integer
+          description: ファイルサイズ（bytes）
+        mimeType:
+          type: string
+          description: MIMEタイプ
+        title:
+          type: string
+          description: タイトル
+        description:
+          type: string
+          nullable: true
+        version:
+          type: integer
+          description: バージョン
+        isPublic:
+          type: boolean
+          description: 公開フラグ
+        uploadedBy:
+          type: string
+          description: アップロード者ID
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    DocumentInput:
+      type: object
+      required:
+        - constructionId
+        - fileName
+        - filePath
+        - fileSize
+        - mimeType
+        - title
+        - uploadedBy
+      properties:
+        constructionId:
+          type: string
+        folderId:
+          type: string
+          nullable: true
+        fileName:
+          type: string
+        filePath:
+          type: string
+        fileSize:
+          type: integer
+        mimeType:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        version:
+          type: integer
+          default: 1
+        isPublic:
+          type: boolean
+          default: false
+        uploadedBy:
+          type: string
+
+    DocumentFolder:
+      type: object
+      properties:
+        id:
+          type: string
+        constructionId:
+          type: string
+        construction:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        name:
+          type: string
+          description: フォルダ名
+        parentId:
+          type: string
+          nullable: true
+        parent:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        children:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+        documents:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+        order:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    DocumentFolderInput:
+      type: object
+      required:
+        - constructionId
+        - name
+      properties:
+        constructionId:
+          type: string
+        name:
+          type: string
+        parentId:
+          type: string
+          nullable: true
+        order:
+          type: integer
+          default: 0
+
+    Photo:
+      type: object
+      properties:
+        id:
+          type: string
+        constructionId:
+          type: string
+        construction:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        folderId:
+          type: string
+          nullable: true
+        folder:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        fileName:
+          type: string
+          description: ファイル名
+        filePath:
+          type: string
+          description: ファイルパス
+        fileSize:
+          type: integer
+          description: ファイルサイズ（bytes）
+        mimeType:
+          type: string
+          description: MIMEタイプ
+        title:
+          type: string
+          nullable: true
+          description: タイトル
+        description:
+          type: string
+          nullable: true
+        takenAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: 撮影日時
+        latitude:
+          type: number
+          format: float
+          nullable: true
+          description: 緯度
+        longitude:
+          type: number
+          format: float
+          nullable: true
+          description: 経度
+        uploadedBy:
+          type: string
+          description: アップロード者ID
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    PhotoInput:
+      type: object
+      required:
+        - constructionId
+        - fileName
+        - filePath
+        - fileSize
+        - mimeType
+        - uploadedBy
+      properties:
+        constructionId:
+          type: string
+        folderId:
+          type: string
+          nullable: true
+        fileName:
+          type: string
+        filePath:
+          type: string
+        fileSize:
+          type: integer
+        mimeType:
+          type: string
+        title:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        takenAt:
+          type: string
+          format: date-time
+          nullable: true
+        latitude:
+          type: number
+          format: float
+          nullable: true
+        longitude:
+          type: number
+          format: float
+          nullable: true
+        uploadedBy:
+          type: string
+
+    PhotoFolder:
+      type: object
+      properties:
+        id:
+          type: string
+        constructionId:
+          type: string
+        construction:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        name:
+          type: string
+          description: フォルダ名
+        parentId:
+          type: string
+          nullable: true
+        parent:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        children:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+        photos:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+        order:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    PhotoFolderInput:
+      type: object
+      required:
+        - constructionId
+        - name
+      properties:
+        constructionId:
+          type: string
+        name:
+          type: string
+        parentId:
+          type: string
+          nullable: true
+        order:
+          type: integer
+          default: 0
+
+    PhotoAlbum:
+      type: object
+      properties:
+        id:
+          type: string
+        constructionId:
+          type: string
+        construction:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        name:
+          type: string
+          description: 台帳名
+        description:
+          type: string
+          nullable: true
+        layout:
+          type: string
+          nullable: true
+          description: レイアウト情報（JSON）
+        photoIds:
+          type: string
+          nullable: true
+          description: 写真ID配列（JSON）
+        coverText:
+          type: string
+          nullable: true
+          description: 表紙テキスト
+        headerText:
+          type: string
+          nullable: true
+          description: ヘッダーテキスト
+        footerText:
+          type: string
+          nullable: true
+          description: フッターテキスト
+        photosPerPage:
+          type: integer
+          default: 6
+          description: 1ページあたりの写真数
+        columnsPerPage:
+          type: integer
+          default: 2
+          description: 1ページあたりの列数
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    PhotoAlbumInput:
+      type: object
+      required:
+        - constructionId
+        - name
+      properties:
+        constructionId:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        layout:
+          type: string
+          nullable: true
+        photoIds:
+          type: string
+          nullable: true
+        coverText:
+          type: string
+          nullable: true
+        headerText:
+          type: string
+          nullable: true
+        footerText:
+          type: string
+          nullable: true
+        photosPerPage:
+          type: integer
+          default: 6
+        columnsPerPage:
+          type: integer
+          default: 2
+
+    Employee:
+      type: object
+      properties:
+        id:
+          type: string
+        departmentId:
+          type: string
+        department:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            organization:
+              type: object
+              properties:
+                id:
+                  type: string
+                name:
+                  type: string
+        employeeCode:
+          type: string
+          description: 社員番号
+        name:
+          type: string
+          description: 氏名
+        kana:
+          type: string
+          description: フリガナ
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        hireDate:
+          type: string
+          format: date
+          description: 入社日
+        retirementDate:
+          type: string
+          format: date
+          nullable: true
+          description: 退職日
+        isActive:
+          type: boolean
+          description: 在職中フラグ
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Department:
+      type: object
+      properties:
+        id:
+          type: string
+        organizationId:
+          type: string
+        code:
+          type: string
+          description: 部署コード
+        name:
+          type: string
+          description: 部署名
+        parentDepartmentId:
+          type: string
+          nullable: true
+        managerEmployeeId:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        employeeId:
+          type: string
+        employee:
+          $ref: '#/components/schemas/Employee'
+        email:
+          type: string
+          format: email
+        status:
+          $ref: '#/components/schemas/UserStatus'
+        lastLoginAt:
+          type: string
+          format: date-time
+          nullable: true
+        twoFactorEnabled:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        roles:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              role:
+                $ref: '#/components/schemas/Role'
+        notifications:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              type:
+                type: string
+              title:
+                type: string
+              message:
+                type: string
+              isRead:
+                type: boolean
+              createdAt:
+                type: string
+                format: date-time
+
+    UserInput:
+      type: object
+      required:
+        - employeeId
+        - email
+      properties:
+        employeeId:
+          type: string
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+        status:
+          $ref: '#/components/schemas/UserStatus'
+          default: ACTIVE
+        twoFactorEnabled:
+          type: boolean
+          default: false
+        roleIds:
+          type: array
+          items:
+            type: string
+
+    Role:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          description: ロール名
+          example: 管理者
+        description:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        permissions:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              permission:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  resource:
+                    type: string
+                  action:
+                    type: string
+        users:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              user:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  email:
+                    type: string
+                  employee:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+        _count:
+          type: object
+          properties:
+            users:
+              type: integer
+            permissions:
+              type: integer
+
+    RoleInput:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        permissionIds:
+          type: array
+          items:
+            type: string
+
+    ConstructionMember:
+      type: object
+      properties:
+        id:
+          type: string
+        constructionId:
+          type: string
+        construction:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            status:
+              $ref: '#/components/schemas/ConstructionStatus'
+        employeeId:
+          type: string
+        employee:
+          $ref: '#/components/schemas/Employee'
+        role:
+          type: string
+          description: 役割
+        startDate:
+          type: string
+          format: date
+          description: 開始日
+        endDate:
+          type: string
+          format: date
+          nullable: true
+          description: 終了日
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ConstructionMemberInput:
+      type: object
+      required:
+        - constructionId
+        - employeeId
+        - role
+        - startDate
+      properties:
+        constructionId:
+          type: string
+        employeeId:
+          type: string
+        role:
+          type: string
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+          nullable: true
+
+    Event:
+      type: object
+      properties:
+        id:
+          type: string
+        customerId:
+          type: string
+        customer:
+          $ref: '#/components/schemas/Customer'
+        type:
+          $ref: '#/components/schemas/EventType'
+        title:
+          type: string
+          description: タイトル
+        description:
+          type: string
+          nullable: true
+        eventDate:
+          type: string
+          format: date-time
+          description: イベント日時
+        location:
+          type: string
+          nullable: true
+          description: 場所
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    EventInput:
+      type: object
+      required:
+        - customerId
+        - type
+        - title
+        - eventDate
+      properties:
+        customerId:
+          type: string
+        type:
+          $ref: '#/components/schemas/EventType'
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        eventDate:
+          type: string
+          format: date-time
+        location:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+
+    InternalMemo:
+      type: object
+      properties:
+        id:
+          type: string
+        constructionId:
+          type: string
+        construction:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        title:
+          type: string
+          description: タイトル
+        content:
+          type: string
+          description: 内容
+        isPinned:
+          type: boolean
+          description: ピン留めフラグ
+        createdBy:
+          type: string
+        creator:
+          type: object
+          properties:
+            id:
+              type: string
+            email:
+              type: string
+            employee:
+              type: object
+              properties:
+                name:
+                  type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    InternalMemoInput:
+      type: object
+      required:
+        - constructionId
+        - title
+        - content
+        - createdBy
+      properties:
+        constructionId:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+        isPinned:
+          type: boolean
+          default: false
+        createdBy:
+          type: string
+
+    Material:
+      type: object
+      properties:
+        id:
+          type: string
+        code:
+          type: string
+          description: 資材コード
+        name:
+          type: string
+          description: 資材名
+        unit:
+          type: string
+          description: 単位
+        standardPrice:
+          type: number
+          format: float
+          description: 標準単価
+        preferredVendorId:
+          type: string
+          nullable: true
+        preferredVendor:
+          $ref: '#/components/schemas/Vendor'
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Vendor:
+      type: object
+      properties:
+        id:
+          type: string
+        code:
+          type: string
+          description: 取引先コード
+        name:
+          type: string
+          description: 取引先名
+        kana:
+          type: string
+          description: フリガナ
+        vendorType:
+          $ref: '#/components/schemas/VendorType'
+        postalCode:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+          format: email
+        representative:
+          type: string
+          description: 代表者名
+        contactPerson:
+          type: string
+          description: 担当者名
+        creditLimit:
+          type: number
+          format: float
+          description: 与信限度額
+        paymentTerms:
+          type: string
+          description: 支払条件
+        bankName:
+          type: string
+          description: 銀行名
+        branchName:
+          type: string
+          description: 支店名
+        accountType:
+          type: string
+          description: 口座種別
+        accountNumber:
+          type: string
+          description: 口座番号
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Promotion:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+          description: タイトル
+        description:
+          type: string
+          nullable: true
+        content:
+          type: string
+          description: 内容
+        status:
+          $ref: '#/components/schemas/PromotionStatus'
+        startDate:
+          type: string
+          format: date
+          nullable: true
+        endDate:
+          type: string
+          format: date
+          nullable: true
+        targetCustomerIds:
+          type: string
+          nullable: true
+          description: 対象顧客ID（JSON配列）
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    PromotionInput:
+      type: object
+      required:
+        - title
+        - content
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        content:
+          type: string
+        status:
+          $ref: '#/components/schemas/PromotionStatus'
+          default: DRAFT
+        startDate:
+          type: string
+          format: date
+          nullable: true
+        endDate:
+          type: string
+          format: date
+          nullable: true
+        targetCustomerIds:
+          type: array
+          items:
+            type: string
+
+    Report:
+      type: object
+      properties:
+        id:
+          type: string
+        constructionId:
+          type: string
+          nullable: true
+        construction:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        customerId:
+          type: string
+          nullable: true
+        customer:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        propertyId:
+          type: string
+          nullable: true
+        property:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        reportType:
+          $ref: '#/components/schemas/ReportType'
+        title:
+          type: string
+          description: タイトル
+        content:
+          type: string
+          description: 内容
+        reportDate:
+          type: string
+          format: date
+          description: 報告日
+        status:
+          $ref: '#/components/schemas/ReportStatus'
+        createdBy:
+          type: string
+        creator:
+          type: object
+          properties:
+            id:
+              type: string
+            email:
+              type: string
+            employee:
+              type: object
+              properties:
+                name:
+                  type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ReportInput:
+      type: object
+      required:
+        - title
+        - content
+        - reportDate
+        - createdBy
+      properties:
+        constructionId:
+          type: string
+          nullable: true
+        customerId:
+          type: string
+          nullable: true
+        propertyId:
+          type: string
+          nullable: true
+        reportType:
+          $ref: '#/components/schemas/ReportType'
+          default: OTHER
+        title:
+          type: string
+        content:
+          type: string
+        reportDate:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/ReportStatus'
+          default: DRAFT
+        createdBy:
+          type: string

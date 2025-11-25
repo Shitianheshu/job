@@ -1,0 +1,46 @@
+画面パス	画面名	主要機能	APIエンドポイント	データ取得関数	実装状況	実装率	主要な問題点
+/	ダッシュボード	KPI統計表示（総工事数、進行中工事、総顧客数、総物件数）、最近の工事一覧	GET /constructions, /customers, /properties	getConstructions(), getCustomers(), getProperties()	実装済	100%	なし
+/login	ログイン	メールアドレス・パスワード認証、ログイン処理、認証エラー表示	POST /auth/login	-	実装済	100%	なし
+/constructions	工事一覧	工事一覧表示、KPI統計、ステータスフィルター、詳細・編集リンク	GET /constructions	getConstructions()	実装済	95%	なし
+/constructions/new	工事新規作成	工事基本情報入力フォーム（顧客、物件、名前、種別、担当者、期間、予算、ステータス）	POST /constructions	getCustomers(), getProperties(), getConstructionTypes(), getEmployees()	実装済	100%	なし
+/constructions/[id]	工事詳細	11タブ表示（基本情報、予算、マイルストーン、工程、メンバー、写真、写真台帳、資料、報告、メモ、帳票出力）	GET /constructions/{id}	getConstruction(), getMilestones(), getPhotos(), getDocuments(), getReports(), getMemos(), getPhotoAlbums()	実装済	90%	フォルダ一覧表示・PDF/Excel出力未実装
+/constructions/[id]/edit	工事編集	工事情報編集フォーム、更新・削除機能	PUT /constructions/{id}, DELETE /constructions/{id}	getConstruction(), getProperties(), getCustomers()	実装済	100%	なし
+/constructions/[id]/documents/new	書類アップロード	ファイルアップロード、タイトル入力、公開設定	POST /documents	-	実装済	95%	なし
+/constructions/[id]/members/new	メンバー追加	社員選択、役割入力、参加日・離脱日設定	POST /construction-members	getEmployees()	実装済	95%	なし
+/constructions/[id]/memos/new	メモ作成	タイトル・内容入力、重要フラグ設定	POST /memos	-	実装済	100%	なし
+/constructions/[id]/milestones/new	マイルストーン作成	名前・説明、目標日・実績日、ステータス、順序設定	POST /milestones	-	実装済	95%	なし
+/constructions/[id]/photo-albums/new	写真台帳作成	台帳名・説明入力、写真選択	POST /photo-albums	-	実装済	95%	なし
+/constructions/[id]/photo-albums/[albumId]	写真台帳詳細	写真台帳の詳細表示と写真一覧	GET /photo-albums/{id}	getPhotoAlbum()	実装済	85%	PDF出力API未確認
+/constructions/[id]/photos/new	写真アップロード	ファイルアップロード、タイトル入力、撮影日設定	POST /photos	-	実装済	95%	なし
+/constructions/[id]/reports/new	報告書作成	タイトル・内容入力、報告日、ステータス選択	POST /reports	-	実装済	95%	なし
+/constructions/[id]/schedules/new	工程作成	工程名、開始日・終了日、担当者選択	POST /schedules	getEmployees()	実装済	100%	なし
+/customers	顧客一覧	顧客一覧表示、KPI統計、タイプフィルター、詳細・編集リンク	GET /customers	getCustomers()	実装済	100%	なし
+/customers/new	顧客新規登録	基本情報、連絡先、住所、担当者情報入力	POST /customers	-	実装済	95%	なし
+/customers/[id]	顧客詳細	顧客基本情報、関連工事一覧、関連物件一覧	GET /customers/{id}	getCustomer()	実装済	100%	なし
+/customers/[id]/edit	顧客編集	顧客情報編集、削除機能	PUT /customers/{id}, DELETE /customers/{id}	getCustomer()	実装済	95%	なし
+/properties	物件一覧	物件一覧表示、KPI統計、タイプフィルター、詳細・編集リンク	GET /properties	getProperties()	実装済	100%	なし
+/properties/new	物件新規登録	基本情報、顧客選択、住所、物件詳細入力	POST /properties	getCustomers()	実装済	95%	なし
+/properties/[id]	物件詳細	物件基本情報、所有者情報、関連工事一覧	GET /properties/{id}	getProperty()	実装済	100%	なし
+/properties/[id]/edit	物件編集	物件情報編集、削除機能	PUT /properties/{id}, DELETE /properties/{id}	getProperty(), getCustomers()	実装済	100%	なし
+/reports	報告書一覧	報告書一覧表示、ステータス別集計、フィルター、詳細・編集リンク	GET /reports	getReports()	実装済	100%	なし
+/reports/new	報告書新規作成	工事選択、タイトル・内容、報告日、ステータス	POST /reports	getConstructions()	実装済	95%	なし
+/reports/[id]	報告書詳細	報告書詳細表示、関連工事情報、作成者情報	GET /reports/{id}	getReport()	実装済	100%	なし
+/memos	メモ一覧	メモ一覧表示、重要メモハイライト、工事別集計	GET /memos	getMemos()	実装済	100%	なし
+/memos/new	メモ新規作成	工事選択、タイトル・内容、重要フラグ	POST /memos	getConstructions()	実装済	95%	なし
+/photos	写真一覧	写真一覧表示（グリッド）、工事別集計	GET /photos	getPhotos()	実装済	100%	なし
+/photos/new	写真アップロード	工事選択、ファイルアップロード、タイトル・撮影日	POST /photos	getConstructions()	実装済	100%	なし
+/documents	書類一覧	書類一覧表示（テーブル）、公開別集計	GET /documents	getDocuments()	実装済	100%	なし
+/documents/new	書類アップロード	工事選択、ファイルアップロード、タイトル、公開設定	POST /documents	getConstructions()	実装済	100%	なし
+/employees	社員一覧	社員一覧表示（テーブル）、KPI統計、ステータス別表示	GET /employees	getEmployees()	実装済	100%	なし
+/employees/new	社員新規登録	基本情報、連絡先、入社日・退職日、ステータス	POST /employees	getDepartments()	実装済	100%	なし
+/users	ユーザー一覧	ユーザー一覧表示、ステータス別集計、2FA状態表示	GET /users	getUsers()	実装済	100%	なし
+/users/new	ユーザー新規作成	社員選択、メール、パスワード、ステータス、2FA	POST /users	getEmployees()	実装済	100%	なし
+/roles	権限一覧	権限ロール一覧、有効/無効別集計、権限詳細表示	GET /roles	getRoles()	実装済	100%	なし
+/roles/new	権限新規作成	ロール名、説明	POST /roles	-	実装済	100%	なし
+/promotions	プロモーション一覧	プロモーション一覧、ステータス別集計、期間表示	GET /promotions	getPromotions()	実装済	100%	なし
+/promotions/new	プロモーション新規作成	タイトル・説明・内容、ステータス、開始日・終了日	POST /promotions	-	実装済	100%	なし
+/events	イベント一覧	イベント一覧、タイプ別集計、タイプ別カラーバッジ	GET /events	getEvents()	実装済	100%	なし
+/events/new	イベント新規作成	顧客選択、イベントタイプ、タイトル・説明、日時、場所	POST /events	getCustomers()	実装済	100%	なし
+/master	マスタ管理	マスタデータ管理（プレースホルダー、今後実装予定）	-	-	未実装	70%	70%が未実装（リンクのみ）
+/templates	テンプレート管理	テンプレート一覧、タイプ別集計、詳細・編集リンク	GET /templates	getTemplates()	実装済	90%	なし
+/templates/new	テンプレート新規作成	タイプ、名前・説明、コンテンツ、変数プレースホルダー	POST /templates	-	実装済	95%	なし

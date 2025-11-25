@@ -1,0 +1,1946 @@
+================================================================================
+画面一覧（screen-list.md）
+================================================================================
+
+## 1. 認証
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+AUTH-001	ログイン画面	`/login`	ログイン、パスワードリセット	なし	✅完了
+AUTH-002	パスワードリセット画面	`/reset-password`	パスワード再設定	なし	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 2. ダッシュボード
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+DASH-001	ダッシュボード	`/` または `/dashboard`	KPI表示、最近の活動、お知らせ	ログイン済み	✅完了
+
+--------------------------------------------------------------------------------
+
+## 3. 顧客管理
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+CUS-001	顧客一覧	`/customers`	顧客一覧表示、検索、絞り込み	顧客閲覧	✅完了
+CUS-002	顧客詳細	`/customers/[id]`	顧客情報表示、関連物件・工事表示	顧客閲覧	✅完了
+CUS-003	顧客登録	`/customers/new`	新規顧客登録	顧客編集	✅完了
+CUS-004	顧客編集	`/customers/[id]/edit`	顧客情報編集	顧客編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 4. 物件管理
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+PROP-001	物件一覧	`/properties`	物件一覧表示、検索、絞り込み	物件閲覧	✅完了
+PROP-002	物件詳細	`/properties/[id]`	物件情報表示、関連工事表示	物件閲覧	✅完了
+PROP-003	物件登録	`/properties/new`	新規物件登録	物件編集	✅完了
+PROP-004	物件編集	`/properties/[id]/edit`	物件情報編集	物件編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 5.1 工事基本情報
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+CON-001	工事一覧	`/constructions`	工事一覧表示、ステータス別絞り込み	工事閲覧	✅完了
+CON-002	工事詳細	`/constructions/[id]`	工事情報表示、タブ切り替え	工事閲覧	✅完了
+CON-003	工事登録	`/constructions/new`	新規工事登録	工事編集	✅完了
+CON-004	工事編集	`/constructions/[id]/edit`	工事情報編集	工事編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 5.2 工事メンバー
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+CONM-001	メンバー一覧	`/constructions/[id]#members`	メンバー表示（タブ内）	工事閲覧	✅完了
+CONM-002	メンバー追加	`/constructions/[id]/members/new`	メンバー追加	工事編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 5.3 工事スケジュール
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+SCHED-001	スケジュール表示	`/constructions/[id]#schedules`	ガントチャート表示（タブ内）	工事閲覧	✅完了
+SCHED-002	スケジュール登録	`/constructions/[id]/schedules/new`	工程追加	工事編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 5.4 工事マイルストーン
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+MILE-001	マイルストーン表示	`/constructions/[id]#milestones`	マイルストーン一覧（タブ内）	工事閲覧	✅完了
+MILE-002	マイルストーン登録	`/constructions/[id]/milestones/new`	マイルストーン追加	工事編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 5.5 工事写真
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+PHOTO-001	写真一覧	`/constructions/[id]#photos`	工事写真一覧（タブ内）	工事閲覧	✅完了
+PHOTO-002	写真アップロード	`/constructions/[id]/photos/new`	写真アップロード	工事編集	✅完了
+PHOTO-003	写真アルバム一覧	`/constructions/[id]#albums`	アルバム一覧（タブ内）	工事閲覧	✅完了
+PHOTO-004	写真アルバム詳細	`/constructions/[id]/photo-albums/[albumId]`	アルバム内写真表示、PDF出力	工事閲覧	✅完了
+PHOTO-005	写真アルバム作成	`/constructions/[id]/photo-albums/new`	新規アルバム作成	工事編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 5.6 工事文書
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+DOC-001	文書一覧	`/constructions/[id]#documents`	工事文書一覧（タブ内）	工事閲覧	✅完了
+DOC-002	文書アップロード	`/constructions/[id]/documents/new`	文書アップロード	工事編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 5.7 工事レポート
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+REP-001	レポート一覧	`/constructions/[id]#reports`	レポート一覧（タブ内）	工事閲覧	✅完了
+REP-002	レポート作成	`/constructions/[id]/reports/new`	レポート作成	工事編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 5.8 工事メモ
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+MEMO-001	メモ一覧	`/constructions/[id]#memos`	メモ一覧（タブ内）	工事閲覧	✅完了
+MEMO-002	メモ作成	`/constructions/[id]/memos/new`	メモ作成	工事編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 6. 写真管理（全体）
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+PHOT-001	写真一覧（全体）	`/photos`	全工事の写真一覧	写真閲覧	✅完了
+PHOT-002	写真アップロード（全体）	`/photos/new`	写真アップロード	写真編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 7. 文書管理（全体）
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+DOCU-001	文書一覧（全体）	`/documents`	全工事の文書一覧	文書閲覧	✅完了
+
+--------------------------------------------------------------------------------
+
+## 8. メモ管理（全体）
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+MEMO-G001	メモ一覧（全体）	`/memos`	全メモ一覧	メモ閲覧	✅完了
+MEMO-G002	メモ作成（全体）	`/memos/new`	メモ作成	メモ編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 9. レポート管理（全体）
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+REPO-001	レポート一覧（全体）	`/reports`	全レポート一覧	レポート閲覧	✅完了
+REPO-002	レポート詳細	`/reports/[id]`	レポート表示、印刷	レポート閲覧	✅完了
+REPO-003	レポート作成（全体）	`/reports/new`	レポート作成	レポート編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 10. 営業管理
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+PROM-001	案件一覧	`/promotions`	営業案件一覧、ステータス管理	営業閲覧	✅完了
+
+--------------------------------------------------------------------------------
+
+## 11. イベント管理
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+EVT-001	イベント一覧	`/events`	カレンダー表示、イベント管理	イベント閲覧	✅完了
+
+--------------------------------------------------------------------------------
+
+## 12. マスタ管理
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+MAST-001	マスタ管理TOP	`/master`	マスタ管理メニュー	管理者	✅完了
+MAST-002	工事種別マスタ	`/master/construction-types`	工事種別管理	管理者	⏳未実装
+MAST-003	部署マスタ	`/master/departments`	部署管理	管理者	⏳未実装
+MAST-004	組織マスタ	`/master/organizations`	組織管理	管理者	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 13. システム管理
+
+画面ID	画面名	URL	主要機能	必要権限	実装状態
+SYS-001	ユーザー一覧	`/users`	ユーザー管理	管理者	✅完了
+SYS-002	ロール一覧	`/roles`	ロール・権限管理	管理者	✅完了
+SYS-003	従業員一覧	`/employees`	従業員管理	管理者	✅完了
+SYS-004	テンプレート一覧	`/templates`	帳票テンプレート管理	管理者	✅完了
+
+--------------------------------------------------------------------------------
+
+## 画面数サマリー
+
+カテゴリ	実装完了	未実装	合計
+認証	1	1	2
+ダッシュボード	1	0	1
+顧客管理	4	0	4
+物件管理	4	0	4
+工事管理	18	0	18
+写真管理	2	0	2
+文書管理	1	0	1
+メモ管理	2	0	2
+レポート管理	3	0	3
+営業管理	1	0	1
+イベント管理	1	0	1
+マスタ管理	1	3	4
+システム管理	4	0	4
+**合計**	**43**	**4**	**47**
+
+--------------------------------------------------------------------------------
+
+## 更新履歴
+
+日付	更新者	変更内容
+2025-11-06	システム	初版作成
+
+--------------------------------------------------------------------------------
+
+
+
+
+================================================================================
+画面別機能一覧（screen-functions.md）
+================================================================================
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+AUTH-001-F01	メール/パスワード入力	ログイン情報の入力フォーム	-	🔓なし	✅完了
+AUTH-001-F02	ログイン実行	認証処理実行	POST /api/auth/login	🔓なし	✅完了
+AUTH-001-F03	ログイン状態保持	JWT保存、セッション維持	-	🔓なし	✅完了
+AUTH-001-F04	エラー表示	認証失敗時のエラーメッセージ	-	🔓なし	✅完了
+AUTH-001-F05	パスワードリセットリンク	パスワードリセット画面へ遷移	-	🔓なし	⏳未実装
+AUTH-001-F06	「ログイン状態を保持」	Remember me機能	-	🔓なし	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+DASH-001-F01	KPI表示	売上、粗利、工事件数等	GET /api/dashboard/kpis	👀閲覧	✅完了
+DASH-001-F02	進行中工事一覧	現在進行中の工事リスト	GET /api/constructions?status=IN_PROGRESS	👀閲覧	✅完了
+DASH-001-F03	最近の活動	アクティビティログ表示	GET /api/activity-logs	👀閲覧	⏳未実装
+DASH-001-F04	通知一覧	未読通知表示	GET /api/notifications	👀閲覧	⏳未実装
+DASH-001-F05	今月の予定	カレンダー表示	GET /api/events	👀閲覧	✅完了
+DASH-001-F06	グラフ表示	売上推移、進捗グラフ	GET /api/dashboard/charts	👀閲覧	✅完了
+
+--------------------------------------------------------------------------------
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CUS-001-F01	顧客一覧表示	全顧客を一覧表示	GET /api/customers	👀閲覧	✅完了
+CUS-001-F02	テーブルソート	各カラムでソート	- (フロント)	👀閲覧	✅完了
+CUS-001-F03	ページネーション	20件ずつページ表示	GET /api/customers?page={}&limit={}	👀閲覧	⏳未実装
+CUS-001-F04	顧客検索	名前・コード・メールで検索	GET /api/customers?search={}	👀閲覧	⏳未実装
+CUS-001-F05	種別フィルタ	法人/個人で絞り込み	GET /api/customers?customerType={}	👀閲覧	⏳未実装
+CUS-001-F06	営業担当者フィルタ	担当者別に絞り込み	GET /api/customers?salesRepId={}	👀閲覧	⏳未実装
+CUS-001-F07	新規登録ボタン	顧客登録画面へ遷移	-	✏️編集	✅完了
+CUS-001-F08	詳細表示	行クリックで詳細画面へ	-	👀閲覧	✅完了
+CUS-001-F09	CSVエクスポート	一覧データをCSV出力	GET /api/data-export?type=customers	👀閲覧	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CUS-002-F01	顧客基本情報表示	名前、住所、連絡先等	GET /api/customers/{id}	👀閲覧	✅完了
+CUS-002-F02	営業担当者表示	担当者情報表示	(include)	👀閲覧	✅完了
+CUS-002-F03	関連物件一覧	この顧客の物件リスト	(include)	👀閲覧	✅完了
+CUS-002-F04	関連工事一覧	この顧客の工事リスト	(include)	👀閲覧	✅完了
+CUS-002-F05	編集ボタン	編集画面へ遷移	-	✏️編集	✅完了
+CUS-002-F06	削除ボタン	顧客削除（確認ダイアログ）	DELETE /api/customers/{id}	✏️編集	⏳未実装
+CUS-002-F07	物件追加ボタン	物件登録画面へ（顧客ID自動セット）	-	✏️編集	⏳未実装
+CUS-002-F08	工事追加ボタン	工事登録画面へ（顧客ID自動セット）	-	✏️編集	⏳未実装
+CUS-002-F09	活動履歴表示	この顧客に関する活動ログ	GET /api/activity-logs?customerId={}	👀閲覧	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CUS-003-F01	入力フォーム表示	顧客情報入力フォーム	-	✏️編集	✅完了
+CUS-003-F02	必須項目バリデーション	必須項目チェック	- (フロント)	✏️編集	✅完了
+CUS-003-F03	顧客種別選択	法人/個人ラジオボタン	-	✏️編集	✅完了
+CUS-003-F04	郵便番号→住所自動入力	郵便番号APIで住所取得	外部API	✏️編集	⏳未実装
+CUS-003-F05	営業担当者選択	従業員リストから選択	GET /api/employees	✏️編集	✅完了
+CUS-003-F06	登録実行	顧客データを登録	POST /api/customers	✏️編集	✅完了
+CUS-003-F07	登録成功	詳細画面へリダイレクト	-	✏️編集	✅完了
+CUS-003-F08	キャンセル	一覧画面へ戻る	-	✏️編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CUS-004-F01	既存データ表示	既存情報をフォームに表示	GET /api/customers/{id}	✏️編集	✅完了
+CUS-004-F02	入力フォーム	編集可能フォーム	-	✏️編集	✅完了
+CUS-004-F03	バリデーション	必須項目チェック	- (フロント)	✏️編集	✅完了
+CUS-004-F04	更新実行	顧客データを更新	PATCH /api/customers/{id}	✏️編集	✅完了
+CUS-004-F05	更新成功	詳細画面へリダイレクト	-	✏️編集	✅完了
+CUS-004-F06	キャンセル	詳細画面へ戻る	-	✏️編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+PROP-001-F01	物件一覧表示	全物件を一覧表示	GET /api/properties	👀閲覧	✅完了
+PROP-001-F02	物件種別フィルタ	ビル/戸建/マンションで絞り込み	GET /api/properties?propertyType={}	👀閲覧	⏳未実装
+PROP-001-F03	顧客フィルタ	顧客別に絞り込み	GET /api/properties?customerId={}	👀閲覧	⏳未実装
+PROP-001-F04	検索機能	物件名・住所で検索	GET /api/properties?search={}	👀閲覧	⏳未実装
+PROP-001-F05	新規登録ボタン	物件登録画面へ	-	✏️編集	✅完了
+PROP-001-F06	詳細表示	行クリックで詳細画面へ	-	👀閲覧	✅完了
+
+--------------------------------------------------------------------------------
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+PROP-002-F01	物件基本情報表示	名称、住所、面積等	GET /api/properties/{id}	👀閲覧	✅完了
+PROP-002-F02	顧客情報表示	所有者情報表示	(include)	👀閲覧	✅完了
+PROP-002-F03	関連工事一覧	この物件の工事リスト	(include)	👀閲覧	✅完了
+PROP-002-F04	編集ボタン	編集画面へ	-	✏️編集	✅完了
+PROP-002-F05	削除ボタン	物件削除	DELETE /api/properties/{id}	✏️編集	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+PROP-003-F01	入力フォーム	物件情報入力	-	✏️編集	✅完了
+PROP-003-F02	顧客選択	所有者選択	GET /api/customers	✏️編集	✅完了
+PROP-003-F03	物件種別選択	ビル/戸建/マンション	-	✏️編集	✅完了
+PROP-003-F04	登録実行	物件データ登録	POST /api/properties	✏️編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+PROP-004-F01	既存データ表示	既存情報表示	GET /api/properties/{id}	✏️編集	✅完了
+PROP-004-F02	更新実行	物件データ更新	PATCH /api/properties/{id}	✏️編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CON-001-F01	工事一覧表示	全工事を一覧表示	GET /api/constructions	👀閲覧	✅完了
+CON-001-F02	ステータスフィルタ	計画中/施工中/完了/キャンセルで絞り込み	GET /api/constructions?status={}	👀閲覧	⏳未実装
+CON-001-F03	顧客フィルタ	顧客別に絞り込み	GET /api/constructions?customerId={}	👀閲覧	⏳未実装
+CON-001-F04	物件フィルタ	物件別に絞り込み	GET /api/constructions?propertyId={}	👀閲覧	⏳未実装
+CON-001-F05	検索機能	工事名で検索	GET /api/constructions?search={}	👀閲覧	⏳未実装
+CON-001-F06	進捗率表示	プログレスバー表示	- (フロント)	👀閲覧	✅完了
+CON-001-F07	予算・実績表示	金額情報表示	(include)	👀閲覧	✅完了
+CON-001-F08	新規登録ボタン	工事登録画面へ	-	✏️編集	✅完了
+CON-001-F09	詳細表示	行クリックで詳細画面へ	-	👀閲覧	✅完了
+
+--------------------------------------------------------------------------------
+
+## 機能一覧（概要タブ）
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CON-002-F01	工事基本情報表示	工事名、契約金額、期間等	GET /api/constructions/{id}	👀閲覧	✅完了
+CON-002-F02	顧客情報表示	発注者情報	(include)	👀閲覧	✅完了
+CON-002-F03	物件情報表示	施工物件情報	(include)	👀閲覧	✅完了
+CON-002-F04	工事担当者表示	担当者情報	(include)	👀閲覧	✅完了
+CON-002-F05	進捗率表示	現在の進捗率（円グラフ）	- (フロント)	👀閲覧	✅完了
+CON-002-F06	ステータス表示	現在のステータス（バッジ）	- (フロント)	👀閲覧	✅完了
+CON-002-F07	編集ボタン	編集画面へ	-	✏️編集	✅完了
+CON-002-F08	削除ボタン	工事削除	DELETE /api/constructions/{id}	✏️編集	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 機能一覧（スケジュールタブ）
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CON-002-F20	ガントチャート表示	スケジュールをガント表示	GET /api/schedules?constructionId={id}	👀閲覧	✅完了
+CON-002-F21	工程追加ボタン	工程登録画面へ	-	✏️編集	✅完了
+CON-002-F22	工程編集	インライン編集	PATCH /api/schedules/{scheduleId}	✏️編集	⏳未実装
+CON-002-F23	工程削除	工程削除	DELETE /api/schedules/{scheduleId}	✏️編集	⏳未実装
+CON-002-F24	依存関係表示	前後関係を線で表示	(include)	👀閲覧	✅完了
+CON-002-F25	マイルストーン表示	重要節目をマーカー表示	GET /api/milestones?constructionId={id}	👀閲覧	✅完了
+
+--------------------------------------------------------------------------------
+
+## 機能一覧（予算タブ）
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CON-002-F30	予算カテゴリ一覧	材料費/労務費/外注費/経費	(include budgetCategories)	👀閲覧	✅完了
+CON-002-F31	予算・実績比較	カテゴリ別の予実対比	- (フロント)	👀閲覧	✅完了
+CON-002-F32	予算項目詳細	各項目の明細表示	(include items)	👀閲覧	✅完了
+CON-002-F33	予算項目追加	項目追加ダイアログ	POST /api/budget-items	✏️編集	⏳未実装
+CON-002-F34	実績入力	実績金額入力	PATCH /api/budget-items/{itemId}	✏️編集	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 機能一覧（メンバータブ）
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CON-002-F40	メンバー一覧表示	工事メンバー表示	GET /api/construction-members?constructionId={id}	👀閲覧	✅完了
+CON-002-F41	メンバー追加	メンバー追加画面へ	-	✏️編集	✅完了
+CON-002-F42	メンバー削除	メンバー削除	DELETE /api/construction-members/{memberId}	✏️編集	⏳未実装
+CON-002-F43	役割表示	現場監督/作業員等の役割	- (フロント)	👀閲覧	✅完了
+
+--------------------------------------------------------------------------------
+
+## 機能一覧（写真タブ）
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CON-002-F50	写真一覧表示	グリッド表示	GET /api/photos?constructionId={id}	👀閲覧	✅完了
+CON-002-F51	写真アップロード	写真アップロード画面へ	-	✏️編集	✅完了
+CON-002-F52	フォルダ別表示	フォルダでグループ化	GET /api/photo-folders?constructionId={id}	👀閲覧	✅完了
+CON-002-F53	アルバム作成	写真台帳作成	-	✏️編集	✅完了
+CON-002-F54	アルバムPDF出力	写真台帳PDF生成	GET /api/photo-albums/{albumId}/pdf	👀閲覧	✅完了
+CON-002-F55	写真削除	写真削除	DELETE /api/photos/{photoId}	✏️編集	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 機能一覧（文書タブ）
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CON-002-F60	文書一覧表示	文書リスト表示	GET /api/documents?constructionId={id}	👀閲覧	✅完了
+CON-002-F61	文書アップロード	文書アップロード画面へ	-	✏️編集	✅完了
+CON-002-F62	フォルダ別表示	フォルダでグループ化	GET /api/document-folders?constructionId={id}	👀閲覧	✅完了
+CON-002-F63	文書ダウンロード	ファイルダウンロード	- (フロント)	👀閲覧	✅完了
+CON-002-F64	文書削除	文書削除	DELETE /api/documents/{docId}	✏️編集	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 機能一覧（レポートタブ）
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CON-002-F70	レポート一覧表示	日報/週報/月報リスト	GET /api/reports?constructionId={id}	👀閲覧	✅完了
+CON-002-F71	レポート作成	レポート作成画面へ	-	✏️編集	✅完了
+CON-002-F72	レポート詳細表示	レポート内容表示	GET /api/reports/{reportId}	👀閲覧	✅完了
+CON-002-F73	レポート印刷	レポートPDF出力	- (フロント)	👀閲覧	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 機能一覧（メモタブ）
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CON-002-F80	メモ一覧表示	メモリスト表示	GET /api/internal-memos?constructionId={id}	👀閲覧	✅完了
+CON-002-F81	メモ作成	メモ作成画面へ	-	✏️編集	✅完了
+CON-002-F82	メモ編集	インライン編集	PATCH /api/internal-memos/{memoId}	✏️編集	⏳未実装
+CON-002-F83	メモ削除	メモ削除	DELETE /api/internal-memos/{memoId}	✏️編集	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CON-003-F01	入力フォーム	工事情報入力	-	✏️編集	✅完了
+CON-003-F02	顧客選択	発注者選択	GET /api/customers	✏️編集	✅完了
+CON-003-F03	物件選択	施工物件選択	GET /api/properties	✏️編集	✅完了
+CON-003-F04	工事種別選択	工事種別選択	GET /api/construction-types	✏️編集	✅完了
+CON-003-F05	担当者選択	工事担当者選択	GET /api/employees	✏️編集	✅完了
+CON-003-F06	日付入力	契約日/着工日/完成予定日	-	✏️編集	✅完了
+CON-003-F07	登録実行	工事データ登録	POST /api/constructions	✏️編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## 機能一覧
+
+機能ID	機能名	説明	使用API	権限	実装状態
+CON-004-F01	既存データ表示	既存情報表示	GET /api/constructions/{id}	✏️編集	✅完了
+CON-004-F02	更新実行	工事データ更新	PATCH /api/constructions/{id}	✏️編集	✅完了
+CON-004-F03	ステータス変更	ステータス更新	PATCH /api/constructions/{id}	✏️編集	✅完了
+CON-004-F04	進捗率更新	進捗率更新	PATCH /api/constructions/{id}	✏️編集	✅完了
+
+--------------------------------------------------------------------------------
+
+## SYS-001: ユーザー一覧
+
+機能ID	機能名	使用API	実装状態
+SYS-001-F01	ユーザー一覧表示	GET /api/users	✅完了
+SYS-001-F02	ユーザー追加	POST /api/users	⏳未実装
+SYS-001-F03	ユーザー編集	PATCH /api/users/{id}	⏳未実装
+SYS-001-F04	ロール割り当て	POST /api/user-roles	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## SYS-002: ロール一覧
+
+機能ID	機能名	使用API	実装状態
+SYS-002-F01	ロール一覧表示	GET /api/roles	✅完了
+SYS-002-F02	ロール作成	POST /api/roles	⏳未実装
+SYS-002-F03	権限設定	POST /api/role-permissions	⏳未実装
+
+--------------------------------------------------------------------------------
+
+## 更新履歴
+
+日付	更新者	変更内容
+2025-11-06	システム	初版作成
+
+--------------------------------------------------------------------------------
+
+
+
+
+================================================================================
+データベーステーブル定義（database-tables.md）
+================================================================================
+
+## CustomerType - 顧客種別
+
+値	説明
+CORPORATE	法人
+INDIVIDUAL	個人
+
+--------------------------------------------------------------------------------
+
+## PropertyType - 物件種別
+
+値	説明
+OFFICE_BUILDING	オフィスビル
+HOUSE	戸建住宅
+APARTMENT	マンション
+
+--------------------------------------------------------------------------------
+
+## ConstructionStatus - 工事ステータス
+
+値	説明
+PLANNING	計画中
+IN_PROGRESS	施工中
+COMPLETED	完了
+CANCELED	キャンセル
+
+--------------------------------------------------------------------------------
+
+## BudgetCategoryType - 予算カテゴリ
+
+値	説明
+MATERIALS	材料費
+LABOR	労務費
+SUBCONTRACT	外注費
+EXPENSES	経費
+
+--------------------------------------------------------------------------------
+
+## OrganizationType - 組織種別
+
+値	説明
+HEAD_OFFICE	本社
+BRANCH	支店
+SALES_OFFICE	営業所
+
+--------------------------------------------------------------------------------
+
+## VendorType - 取引先種別
+
+値	説明
+SUBCONTRACTOR	協力会社（外注先）
+SUPPLIER	資材仕入先
+BOTH	両方
+
+--------------------------------------------------------------------------------
+
+## UserStatus - ユーザーステータス
+
+値	説明
+ACTIVE	有効
+INACTIVE	無効
+SUSPENDED	停止中
+
+--------------------------------------------------------------------------------
+
+## NotificationType - 通知タイプ
+
+値	説明
+INFO	情報
+WARNING	警告
+ERROR	エラー
+SUCCESS	成功
+
+--------------------------------------------------------------------------------
+
+## FileType - ファイルタイプ
+
+値	説明
+IMAGE	画像
+DOCUMENT	ドキュメント
+PDF	PDF
+OTHER	その他
+
+--------------------------------------------------------------------------------
+
+## EventType - イベントタイプ
+
+値	説明
+MEETING	打ち合わせ
+PHONE_CALL	電話
+EMAIL	メール
+SITE_VISIT	現場訪問
+OTHER	その他
+
+--------------------------------------------------------------------------------
+
+## PromotionStatus - 販促情報ステータス
+
+値	説明
+DRAFT	下書き
+ACTIVE	有効
+INACTIVE	無効
+EXPIRED	期限切れ
+
+--------------------------------------------------------------------------------
+
+## MilestoneStatus - マイルストーンステータス
+
+値	説明
+PENDING	未着手
+IN_PROGRESS	進行中
+COMPLETED	完了
+DELAYED	遅延
+
+--------------------------------------------------------------------------------
+
+## ScheduleStatus - 工程ステータス
+
+値	説明
+PLANNED	計画中
+IN_PROGRESS	進行中
+COMPLETED	完了
+DELAYED	遅延
+
+--------------------------------------------------------------------------------
+
+## DependencyType - 工程依存関係タイプ
+
+値	説明
+FINISH_TO_START	完了→開始
+START_TO_START	開始→開始
+FINISH_TO_FINISH	完了→完了
+START_TO_FINISH	開始→完了
+
+--------------------------------------------------------------------------------
+
+## ReportStatus - 報告ステータス
+
+値	説明
+DRAFT	下書き
+SUBMITTED	提出済
+APPROVED	承認済
+REJECTED	却下
+
+--------------------------------------------------------------------------------
+
+## ReportType - 報告種別
+
+値	説明
+DAILY_REPORT	日報
+PROGRESS_REPORT	進捗報告
+SALES_REPORT	営業報告
+OTHER	その他
+
+--------------------------------------------------------------------------------
+
+## TemplateType - テンプレートタイプ
+
+値	説明
+MEMBER	メンバー割当
+SCHEDULE	工程
+BUDGET	予算
+OTHER	その他
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+code	String(20)	NO	-	組織コード（ユニーク）
+name	String(255)	NO	-	組織名
+type	OrganizationType	NO	-	組織種別
+postalCode	String(10)	YES	-	郵便番号
+address	String(500)	YES	-	住所
+phone	String(20)	YES	-	電話番号
+representativeName	String(100)	YES	-	代表者名
+establishedDate	Date	YES	-	設立日
+notes	Text	YES	-	備考
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+departments	1:N	所属部署
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	code	UNIQUE
+-	type	INDEX
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+organizationId	String	NO	-	所属組織ID
+code	String(20)	NO	-	部署コード
+name	String(255)	NO	-	部署名
+parentDepartmentId	String	YES	-	親部署ID（階層構造）
+managerEmployeeId	String	YES	-	部署長の従業員ID
+notes	Text	YES	-	備考
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+organization	N:1	所属組織
+parentDepartment	N:1	親部署（自己参照）
+childDepartments	1:N	子部署（自己参照）
+employees	1:N	所属従業員
+manager	N:1	部署長（従業員）
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	organizationId, code	UNIQUE
+-	organizationId	INDEX
+-	parentDepartmentId	INDEX
+-	managerEmployeeId	INDEX
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+employeeCode	String(20)	NO	-	社員番号（ユニーク）
+name	String(255)	NO	-	氏名
+kana	String(255)	YES	-	フリガナ
+departmentId	String	NO	-	所属部署ID
+email	String(255)	YES	-	メールアドレス
+phone	String(20)	YES	-	電話番号
+hireDate	Date	NO	-	入社日
+retirementDate	Date	YES	-	退職日
+isActive	Boolean	NO	true	在職中フラグ
+notes	Text	YES	-	備考
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+department	N:1	所属部署
+managedDepartments	1:N	管理部署（部署長として）
+managedConstructions	1:N	管理工事（現場監督として）
+salesCustomers	1:N	担当顧客（営業担当として）
+user	1:1	ユーザーアカウント
+assignedSchedules	1:N	担当工程
+constructionMembers	1:N	工事メンバー
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	employeeCode	UNIQUE
+-	departmentId	INDEX
+-	isActive	INDEX
+-	hireDate	INDEX
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+salesRepId	String	YES	-	営業担当者ID
+name	String(255)	NO	-	顧客名
+kana	String(255)	YES	-	フリガナ
+postalCode	String(10)	YES	-	郵便番号
+address	String(500)	YES	-	住所
+phone	String(20)	YES	-	電話番号
+email	String(255)	YES	-	メールアドレス
+representative	String(100)	YES	-	代表者名
+contactPerson	String(100)	YES	-	担当者名
+customerType	CustomerType	NO	-	顧客種別
+businessStartDate	Date	YES	-	取引開始日
+creditLimit	Decimal(15,2)	YES	-	与信限度額
+paymentTerms	String(255)	YES	-	支払条件
+notes	Text	YES	-	備考
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+salesRep	N:1	営業担当者（従業員）
+properties	1:N	所有物件
+constructions	1:N	工事
+events	1:N	イベント
+reports	1:N	報告
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	salesRepId	INDEX
+-	customerType	INDEX
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+customerId	String	NO	-	顧客ID
+name	String(255)	NO	-	物件名
+postalCode	String(10)	YES	-	郵便番号
+address	String(500)	YES	-	住所
+propertyType	PropertyType	NO	-	物件種別
+structure	String(100)	YES	-	構造（SRC造など）
+floors	Int	YES	-	階数
+totalFloorArea	Decimal(10,2)	YES	-	延床面積（㎡）
+buildYear	Int	YES	-	築年
+owner	String(255)	YES	-	所有者
+notes	Text	YES	-	備考
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+customer	N:1	顧客
+constructions	1:N	工事
+reports	1:N	報告
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	customerId	INDEX
+-	propertyType	INDEX
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+customerId	String	NO	-	顧客ID
+propertyId	String	NO	-	物件ID
+constructionTypeId	String	YES	-	工事種別ID
+managerId	String	YES	-	現場監督ID
+name	String(255)	NO	-	工事名
+location	String(500)	YES	-	施工場所
+startDate	Date	YES	-	着工日
+endDate	Date	YES	-	完了予定日
+actualEndDate	Date	YES	-	実完了日
+budget	Decimal(15,2)	NO	-	予算総額
+spent	Decimal(15,2)	NO	0	実績総額
+progress	Int	NO	0	進捗率（0-100）
+status	ConstructionStatus	NO	PLANNING	ステータス
+notes	Text	YES	-	備考
+detailsRichText	Text	YES	-	詳細情報（リッチテキスト）
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+customer	N:1	顧客
+property	N:1	物件
+constructionType	N:1	工事種別
+manager	N:1	現場監督（従業員）
+budgetCategories	1:N	予算カテゴリ
+milestones	1:N	マイルストーン
+schedules	1:N	工程
+members	1:N	工事メンバー
+photos	1:N	写真
+photoFolders	1:N	写真フォルダ
+photoAlbums	1:N	写真台帳
+documents	1:N	資料
+documentFolders	1:N	資料フォルダ
+reports	1:N	報告
+internalMemos	1:N	社内メモ
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	customerId	INDEX
+-	propertyId	INDEX
+-	constructionTypeId	INDEX
+-	managerId	INDEX
+-	status	INDEX
+-	startDate	INDEX
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+code	String(20)	NO	-	工事種別コード（ユニーク）
+name	String(255)	NO	-	工事種別名
+standardDuration	Int	YES	-	標準工期（日数）
+notes	Text	YES	-	備考
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+constructions	1:N	工事
+processes	1:N	工程マスタ
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	code	UNIQUE
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+constructionId	String	NO	-	工事ID
+employeeId	String	NO	-	従業員ID
+role	String(100)	NO	-	役割
+startDate	Date	NO	-	開始日
+endDate	Date	YES	-	終了日
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+construction	N:1	工事
+employee	N:1	従業員
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	constructionId, employeeId	UNIQUE
+-	constructionId	INDEX
+-	employeeId	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+constructionTypeId	String	YES	-	工事種別ID
+code	String(20)	NO	-	工程コード
+name	String(255)	NO	-	工程名
+order	Int	NO	-	工程順序
+standardDuration	Int	YES	-	標準日数
+notes	Text	YES	-	備考
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+constructionType	N:1	工事種別
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	constructionTypeId	INDEX
+-	order	INDEX
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+constructionId	String	NO	-	工事ID
+category	BudgetCategoryType	NO	-	カテゴリ
+budget	Decimal(15,2)	NO	-	予算額
+actual	Decimal(15,2)	NO	0	実績額
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+construction	N:1	工事（削除時カスケード）
+items	1:N	予算明細
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	constructionId, category	UNIQUE
+-	constructionId	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+categoryId	String	NO	-	カテゴリID
+name	String(255)	NO	-	項目名
+budget	Decimal(15,2)	NO	-	予算額
+actual	Decimal(15,2)	NO	0	実績額
+notes	Text	YES	-	備考
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+category	N:1	予算カテゴリ（削除時カスケード）
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	categoryId	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+constructionId	String	NO	-	工事ID
+name	String(255)	NO	-	工程名
+description	Text	YES	-	説明
+startDate	Date	NO	-	開始日
+endDate	Date	NO	-	終了日
+actualStartDate	Date	YES	-	実開始日
+actualEndDate	Date	YES	-	実終了日
+status	ScheduleStatus	NO	PLANNED	ステータス
+progress	Int	NO	0	進捗率（0-100）
+assignedTo	String	YES	-	担当者ID
+parentId	String	YES	-	親工程ID
+order	Int	YES	-	順序
+isDraft	Boolean	NO	false	下書きフラグ
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+construction	N:1	工事（削除時カスケード）
+assignee	N:1	担当者（従業員）
+parent	N:1	親工程（自己参照）
+children	1:N	子工程（自己参照）
+dependencies	1:N	依存元関係
+dependents	1:N	依存先関係
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	constructionId	INDEX
+-	assignedTo	INDEX
+-	parentId	INDEX
+-	startDate	INDEX
+-	status	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+fromId	String	NO	-	依存元工程ID
+toId	String	NO	-	依存先工程ID
+type	DependencyType	NO	FINISH_TO_START	依存タイプ
+lag	Int	NO	0	遅延日数
+createdAt	DateTime	NO	now()	作成日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+from	N:1	依存元工程（削除時カスケード）
+to	N:1	依存先工程（削除時カスケード）
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	fromId, toId	UNIQUE
+-	fromId	INDEX
+-	toId	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+constructionId	String	NO	-	工事ID
+name	String(255)	NO	-	マイルストーン名
+description	Text	YES	-	説明
+targetDate	Date	NO	-	目標日
+actualDate	Date	YES	-	実績日
+status	MilestoneStatus	NO	PENDING	ステータス
+order	Int	NO	-	順序
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+construction	N:1	工事（削除時カスケード）
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	constructionId	INDEX
+-	targetDate	INDEX
+-	status	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+constructionId	String	NO	-	工事ID
+folderId	String	YES	-	フォルダID
+fileName	String(255)	NO	-	ファイル名
+filePath	String(500)	NO	-	ファイルパス
+fileSize	Int	NO	-	ファイルサイズ
+mimeType	String(100)	NO	-	MIMEタイプ
+title	String(255)	YES	-	タイトル
+description	Text	YES	-	説明
+takenAt	DateTime	YES	-	撮影日時
+latitude	Decimal(10,8)	YES	-	緯度
+longitude	Decimal(11,8)	YES	-	経度
+uploadedBy	String	NO	-	アップロードユーザーID
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+construction	N:1	工事（削除時カスケード）
+folder	N:1	写真フォルダ
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	constructionId	INDEX
+-	folderId	INDEX
+-	uploadedBy	INDEX
+-	takenAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+constructionId	String	NO	-	工事ID
+name	String(255)	NO	-	フォルダ名
+parentId	String	YES	-	親フォルダID
+order	Int	NO	0	順序
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+construction	N:1	工事（削除時カスケード）
+parent	N:1	親フォルダ（自己参照）
+children	1:N	子フォルダ（自己参照）
+photos	1:N	写真
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	constructionId	INDEX
+-	parentId	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+constructionId	String	NO	-	工事ID
+name	String(255)	NO	-	台帳名
+description	Text	YES	-	説明
+layout	Text	YES	-	レイアウト情報（JSON）
+photoIds	Text	YES	-	写真ID配列（JSON）
+coverText	Text	YES	-	表紙テキスト
+headerText	String(500)	YES	-	ヘッダーテキスト
+footerText	String(500)	YES	-	フッターテキスト
+photosPerPage	Int	NO	6	1ページあたりの写真数
+columnsPerPage	Int	NO	2	1ページあたりの列数
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+construction	N:1	工事（削除時カスケード）
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	constructionId	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+constructionId	String	NO	-	工事ID
+folderId	String	YES	-	フォルダID
+fileName	String(255)	NO	-	ファイル名
+filePath	String(500)	NO	-	ファイルパス
+fileSize	Int	NO	-	ファイルサイズ
+mimeType	String(100)	NO	-	MIMEタイプ
+title	String(255)	NO	-	タイトル
+description	Text	YES	-	説明
+version	Int	NO	1	バージョン
+isPublic	Boolean	NO	false	公開フラグ
+uploadedBy	String	NO	-	アップロードユーザーID
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+construction	N:1	工事（削除時カスケード）
+folder	N:1	資料フォルダ
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	constructionId	INDEX
+-	folderId	INDEX
+-	uploadedBy	INDEX
+-	isPublic	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+constructionId	String	NO	-	工事ID
+name	String(255)	NO	-	フォルダ名
+parentId	String	YES	-	親フォルダID
+order	Int	NO	0	順序
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+construction	N:1	工事（削除時カスケード）
+parent	N:1	親フォルダ（自己参照）
+children	1:N	子フォルダ（自己参照）
+documents	1:N	資料
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	constructionId	INDEX
+-	parentId	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+constructionId	String	YES	-	工事ID（任意）
+customerId	String	YES	-	顧客ID（任意）
+propertyId	String	YES	-	物件ID（任意）
+reportType	ReportType	NO	OTHER	報告種別
+title	String(255)	NO	-	タイトル
+content	Text	NO	-	内容
+reportDate	Date	NO	-	報告日
+status	ReportStatus	NO	DRAFT	ステータス
+createdBy	String	NO	-	作成者ID
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+construction	N:1	工事
+customer	N:1	顧客
+property	N:1	物件
+creator	N:1	作成者（ユーザー）
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	constructionId	INDEX
+-	customerId	INDEX
+-	propertyId	INDEX
+-	reportType	INDEX
+-	reportDate	INDEX
+-	status	INDEX
+-	createdBy	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+constructionId	String	NO	-	工事ID
+title	String(255)	NO	-	タイトル
+content	Text	NO	-	内容
+isPinned	Boolean	NO	false	ピン留めフラグ
+createdBy	String	NO	-	作成者ID
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+construction	N:1	工事（削除時カスケード）
+creator	N:1	作成者（ユーザー）
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	constructionId	INDEX
+-	isPinned	INDEX
+-	createdBy	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+type	TemplateType	NO	-	テンプレートタイプ
+name	String(255)	NO	-	テンプレート名
+description	Text	YES	-	説明
+content	Text	NO	-	内容（JSON）
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+なし	-	-
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	type	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+employeeId	String	NO	-	従業員ID（ユニーク）
+email	String(255)	NO	-	メールアドレス（ユニーク）
+passwordHash	String(255)	NO	-	パスワードハッシュ
+status	UserStatus	NO	ACTIVE	ステータス
+lastLoginAt	DateTime	YES	-	最終ログイン日時
+twoFactorEnabled	Boolean	NO	false	二要素認証有効
+twoFactorSecret	String(255)	YES	-	二要素認証シークレット
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+employee	1:1	従業員
+roles	1:N	ユーザーロール
+notifications	1:N	通知
+createdFiles	1:N	作成ファイル
+activityLogs	1:N	アクティビティログ
+createdReports	1:N	作成報告
+createdInternalMemos	1:N	作成メモ
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	employeeId	UNIQUE
+-	email	UNIQUE
+-	status	INDEX
+-	lastLoginAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+name	String(100)	NO	-	ロール名（ユニーク）
+description	Text	YES	-	説明
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+users	1:N	ユーザーロール
+permissions	1:N	ロール権限
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	name	UNIQUE
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+name	String(100)	NO	-	権限名（ユニーク）
+description	Text	YES	-	説明
+resource	String(100)	NO	-	リソース名
+action	String(50)	NO	-	アクション名
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+roles	1:N	ロール権限
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	name	UNIQUE
+-	resource	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+userId	String	NO	-	ユーザーID
+roleId	String	NO	-	ロールID
+createdAt	DateTime	NO	now()	作成日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+user	N:1	ユーザー（削除時カスケード）
+role	N:1	ロール（削除時カスケード）
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	userId, roleId	UNIQUE
+-	userId	INDEX
+-	roleId	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+roleId	String	NO	-	ロールID
+permissionId	String	NO	-	権限ID
+createdAt	DateTime	NO	now()	作成日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+role	N:1	ロール（削除時カスケード）
+permission	N:1	権限（削除時カスケード）
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	roleId, permissionId	UNIQUE
+-	roleId	INDEX
+-	permissionId	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+code	String(20)	NO	-	取引先コード（ユニーク）
+name	String(255)	NO	-	取引先名
+kana	String(255)	YES	-	フリガナ
+vendorType	VendorType	NO	-	取引先種別
+postalCode	String(10)	YES	-	郵便番号
+address	String(500)	YES	-	住所
+phone	String(20)	YES	-	電話番号
+email	String(255)	YES	-	メールアドレス
+representative	String(100)	YES	-	代表者名
+contactPerson	String(100)	YES	-	担当者名
+creditLimit	Decimal(15,2)	YES	-	与信限度額
+paymentTerms	String(255)	YES	-	支払条件
+bankName	String(100)	YES	-	銀行名
+branchName	String(100)	YES	-	支店名
+accountType	String(50)	YES	-	口座種別
+accountNumber	String(20)	YES	-	口座番号
+notes	Text	YES	-	備考
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+materials	1:N	優先仕入資材
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	code	UNIQUE
+-	vendorType	INDEX
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+code	String(20)	NO	-	資材コード（ユニーク）
+name	String(255)	NO	-	資材名
+unit	String(20)	NO	-	単位（m3, kg, 式など）
+standardPrice	Decimal(15,2)	YES	-	標準単価
+preferredVendorId	String	YES	-	優先仕入先ID
+notes	Text	YES	-	備考
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+preferredVendor	N:1	優先仕入先
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	code	UNIQUE
+-	preferredVendorId	INDEX
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+customerId	String	NO	-	顧客ID
+type	EventType	NO	-	イベントタイプ
+title	String(255)	NO	-	タイトル
+description	Text	YES	-	説明
+eventDate	DateTime	NO	-	イベント日時
+location	String(500)	YES	-	場所
+notes	Text	YES	-	備考
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+customer	N:1	顧客（削除時カスケード）
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	customerId	INDEX
+-	eventDate	INDEX
+-	type	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+title	String(255)	NO	-	タイトル
+description	Text	YES	-	説明
+content	Text	NO	-	内容
+status	PromotionStatus	NO	DRAFT	ステータス
+startDate	Date	YES	-	開始日
+endDate	Date	YES	-	終了日
+targetCustomerIds	Text	YES	-	対象顧客ID（JSON配列）
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+なし	-	-
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	status	INDEX
+-	startDate	INDEX
+-	endDate	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+fileName	String(255)	NO	-	ファイル名
+originalName	String(255)	NO	-	オリジナルファイル名
+filePath	String(500)	NO	-	ファイルパス
+fileSize	Int	NO	-	ファイルサイズ（bytes）
+mimeType	String(100)	NO	-	MIMEタイプ
+fileType	FileType	NO	-	ファイルタイプ
+entityType	String(100)	YES	-	関連エンティティタイプ
+entityId	String	YES	-	関連エンティティID
+uploadedBy	String	NO	-	アップロードユーザーID
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+uploader	N:1	アップロードユーザー
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	entityType, entityId	INDEX
+-	uploadedBy	INDEX
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+userId	String	NO	-	通知先ユーザーID
+type	NotificationType	NO	-	通知タイプ
+title	String(255)	NO	-	タイトル
+message	Text	NO	-	メッセージ
+isRead	Boolean	NO	false	既読フラグ
+link	String(500)	YES	-	リンクURL
+createdAt	DateTime	NO	now()	作成日時
+readAt	DateTime	YES	-	既読日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+user	N:1	ユーザー（削除時カスケード）
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	userId	INDEX
+-	isRead	INDEX
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+key	String(100)	NO	-	設定キー（ユニーク）
+value	Text	NO	-	設定値
+category	String(100)	NO	-	カテゴリ
+description	Text	YES	-	説明
+createdAt	DateTime	NO	now()	作成日時
+updatedAt	DateTime	NO	-	更新日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+なし	-	-
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	key	UNIQUE
+-	category	INDEX
+
+--------------------------------------------------------------------------------
+
+## カラム一覧
+
+カラム名	型	NULL	デフォルト	説明
+id	String	NO	cuid()	主キー
+userId	String	NO	-	ユーザーID
+action	String(100)	NO	-	アクション
+entityType	String(100)	NO	-	エンティティタイプ
+entityId	String	YES	-	エンティティID
+details	Text	YES	-	詳細（JSON）
+ipAddress	String(50)	YES	-	IPアドレス
+userAgent	String(500)	YES	-	ユーザーエージェント
+createdAt	DateTime	NO	now()	作成日時
+
+--------------------------------------------------------------------------------
+
+## リレーション
+
+リレーション先	関係	説明
+user	N:1	ユーザー
+
+--------------------------------------------------------------------------------
+
+## インデックス
+
+インデックス名	カラム	種類
+-	userId	INDEX
+-	action	INDEX
+-	entityType	INDEX
+-	createdAt	INDEX
+
+--------------------------------------------------------------------------------
+
+## 変更履歴
+
+日付	バージョン	変更内容
+2025-11-06	1.0	初版作成
+
+--------------------------------------------------------------------------------
+
+
+
+
+================================================================================
+アーキテクチャ仕様書（architecture-specification.md）
+================================================================================
+
+## ドキュメント情報
+
+項目	内容
+システム名	建設業統合基幹システム
+作成日	2025-11-06
+最終更新日	2025-11-06
+バージョン	1.0.0
+
+--------------------------------------------------------------------------------
+
+## 3.1 フロントエンド（現在）
+
+技術	バージョン	用途
+**Next.js**	15.5.5	フルスタックフレームワーク
+**React**	19.0.0	UIライブラリ
+**TypeScript**	5.9.3	型安全な開発
+**Tailwind CSS**	3.4.18	スタイリング
+**TipTap**	3.10.1	リッチテキストエディタ
+**Recharts**	2.15.0	グラフ描画
+**gantt-task-react**	0.3.9	ガントチャート
+**TanStack React Table**	(予定)	テーブルコンポーネント
+**date-fns**	4.1.0	日付処理
+
+--------------------------------------------------------------------------------
+
+## 3.2 バックエンド（現在）
+
+技術	バージョン	用途
+**Next.js API Routes**	15.5.5	RESTful API
+**Prisma**	6.17.1	ORM
+**bcryptjs**	3.0.2	パスワードハッシュ化
+**jsPDF**	3.0.3	PDF生成
+**ExcelJS**	4.4.0	Excel出力
+**Puppeteer**	24.27.0	サーバーサイドレンダリング
+
+--------------------------------------------------------------------------------
+
+## 3.3 バックエンド（移行後）
+
+技術	バージョン	用途
+**Laravel**	11.x	PHPフレームワーク
+**Laravel Sanctum**	4.x	API認証（JWT）
+**Eloquent ORM**	-	データベースORM
+**Laravel Queue**	-	非同期ジョブ処理
+**Laravel Horizon**	(予定)	Queueモニタリング
+**Laravel Nova**	(予定)	管理画面
+
+--------------------------------------------------------------------------------
+
+## 3.4 データベース
+
+技術	バージョン	用途
+**MySQL**	8.0	メインデータベース
+**Redis**	(予定)	キャッシュ、セッション、Queue
+
+--------------------------------------------------------------------------------
+
+## 3.5 インフラ
+
+技術	用途
+**Docker**	コンテナ化
+**Docker Compose**	開発環境構築
+**DevContainer**	VS Code開発環境
+**Nginx**	Webサーバー（本番）
+**PM2**	Node.jsプロセス管理
+**AWS EC2**	本番サーバー
+**AWS S3**	ファイルストレージ（予定）
+
+--------------------------------------------------------------------------------
+
+## 3.6 開発ツール
+
+技術	用途
+**Git**	バージョン管理
+**GitHub**	リモートリポジトリ
+**ESLint**	コード品質チェック
+**Prettier**	コードフォーマット
+**Swagger/OpenAPI**	API仕様書
+
+--------------------------------------------------------------------------------
+
+## 更新履歴
+
+日付	バージョン	更新者	変更内容
+2025-11-06	1.0.0	システム	初版作成
+
+--------------------------------------------------------------------------------
+
+
+
